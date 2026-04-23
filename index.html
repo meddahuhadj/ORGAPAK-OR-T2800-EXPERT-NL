@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ORGAPAK OR-T2800 Expert - Spraakassistent voor verpakkingsmachine">
+  <meta name="theme-color" content="#1a6b3c">
+  <title>ORGAPAK OR-T2800 EXPERT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#0c0e12;--bg-pattern-1:rgba(26,107,60,.04);--bg-pattern-2:rgba(212,160,23,.03);
+      --grid-line:rgba(26,107,60,.02);--surface:#161a22;--surface-2:#1e2330;--surface-3:#252b3a;
+      --accent:#1a6b3c;--accent-glow:#228b4a;--accent-dark:#0f4d2a;
+      --accent-bg:rgba(26,107,60,.08);--accent-bg-hover:rgba(26,107,60,.15);
+      --danger:#ef4444;--danger-bg:rgba(239,68,68,.08);--danger-bg-hover:rgba(239,68,68,.15);
+      --success:#22c55e;--success-bg:rgba(34,197,94,.15);--warning:#f59e0b;--info:#3b82f6;
+      --info-bg:rgba(59,130,246,.08);--text-primary:#e8eaed;--text-secondary:#9ca3af;
+      --text-muted:#6b7280;--border:rgba(26,107,60,.12);--border-active:rgba(26,107,60,.35);
+      --border-light:rgba(255,255,255,.06);--overlay-bg:rgba(12,14,18,.88);
+      --dialog-bg:linear-gradient(160deg,#161a22,#1e2330);
+      --scrollbar-thumb:rgba(26,107,60,.25);
+      --bubble-user-bg:linear-gradient(135deg,rgba(59,130,246,.18),rgba(59,130,246,.08));
+      --bubble-user-border:rgba(59,130,246,.25);
+      --bubble-agent-bg:linear-gradient(135deg,rgba(26,107,60,.12),rgba(26,107,60,.06));
+      --bubble-agent-border:rgba(26,107,60,.18);
+      --safety-bg:rgba(239,68,68,.06);--safety-border:rgba(239,68,68,.18);--safety-text:#f87171;
+      --logo-shadow:rgba(26,107,60,.3);--btn-shadow:rgba(0,0,0,.4);--toast-shadow:rgba(0,0,0,.3);
+      --copy-btn-bg:rgba(0,0,0,.35);--copy-btn-hover-bg:rgba(0,0,0,.55);
+      --editor-bg:#0d1117;--editor-line:#161b22;--editor-gutter:#21262d;
+      --editor-keyword:#ff7b72;--editor-string:#a5d6ff;--editor-comment:#8b949e;
+      --editor-number:#79c0ff;--editor-function:#d2a8ff;--editor-type:#ffa657;
+      --tab-active-bg:rgba(26,107,60,.1);--panel-header-bg:rgba(26,107,60,.05);
+      --card-hover-border:rgba(26,107,60,.25);--io-on:#22c55e;--io-off:#6b7280;
+      --sim-on:rgba(34,197,94,.15);--sim-off:rgba(107,114,128,.1);
+      --gold:#d4a017;--gold-bg:rgba(212,160,23,.1);
+    }
+    [data-theme="light"]{
+      --bg:#f0f2f5;--bg-pattern-1:rgba(26,107,60,.03);--bg-pattern-2:rgba(212,160,23,.02);
+      --grid-line:rgba(26,107,60,.04);--surface:#ffffff;--surface-2:#f5f6f8;--surface-3:#ebedf0;
+      --accent:#147a35;--accent-glow:#1d9e48;--accent-dark:#0d5c28;
+      --accent-bg:rgba(20,122,53,.07);--accent-bg-hover:rgba(20,122,53,.13);
+      --danger:#dc2626;--danger-bg:rgba(220,38,38,.06);--danger-bg-hover:rgba(220,38,38,.12);
+      --success:#16a34a;--success-bg:rgba(22,163,74,.1);--warning:#d97706;--info:#2563eb;
+      --info-bg:rgba(37,99,235,.06);--text-primary:#1a1d23;--text-secondary:#5a5f6b;
+      --text-muted:#8b8f9a;--border:rgba(20,122,53,.15);--border-active:rgba(20,122,53,.4);
+      --border-light:rgba(0,0,0,.07);--overlay-bg:rgba(240,242,245,.92);
+      --dialog-bg:linear-gradient(160deg,#ffffff,#f5f6f8);
+      --scrollbar-thumb:rgba(20,122,53,.2);
+      --bubble-user-bg:linear-gradient(135deg,rgba(37,99,235,.1),rgba(37,99,235,.04));
+      --bubble-user-border:rgba(37,99,235,.2);
+      --bubble-agent-bg:linear-gradient(135deg,rgba(20,122,53,.08),rgba(20,122,53,.03));
+      --bubble-agent-border:rgba(20,122,53,.15);
+      --safety-bg:rgba(220,38,38,.05);--safety-border:rgba(220,38,38,.15);--safety-text:#dc2626;
+      --logo-shadow:rgba(20,122,53,.2);--btn-shadow:rgba(0,0,0,.15);--toast-shadow:rgba(0,0,0,.1);
+      --copy-btn-bg:rgba(0,0,0,.08);--copy-btn-hover-bg:rgba(0,0,0,.15);
+      --editor-bg:#fafbfc;--editor-line:#f6f8fa;--editor-gutter:#e8ecf0;
+      --editor-keyword:#cf222e;--editor-string:#0a3069;--editor-comment:#6e7781;
+      --editor-number:#0550ae;--editor-function:#8250df;--editor-type:#953800;
+      --tab-active-bg:rgba(20,122,53,.08);--panel-header-bg:rgba(20,122,53,.04);
+      --card-hover-border:rgba(20,122,53,.3);--io-on:#16a34a;--io-off:#8b8f9a;
+      --sim-on:rgba(22,163,74,.1);--sim-off:rgba(139,143,154,.08);
+      --gold:#b8860b;--gold-bg:rgba(184,134,11,.08);
+    }
+    body{
+      font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text-primary);
+      min-height:100vh;overflow-x:hidden;transition:background .4s,color .3s;
+      background-image:
+        radial-gradient(ellipse at 10% 90%,var(--bg-pattern-1) 0%,transparent 50%),
+        radial-gradient(ellipse at 90% 10%,var(--bg-pattern-2) 0%,transparent 50%),
+        repeating-linear-gradient(0deg,transparent,transparent 49px,var(--grid-line) 50px),
+        repeating-linear-gradient(90deg,transparent,transparent 49px,var(--grid-line) 50px);
+    }
+    .container{max-width:1440px;margin:0 auto;padding:.75rem 1rem;min-height:100vh;display:flex;flex-direction:column}
+
+    /* HEADER */
+    header{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;margin-bottom:.75rem;border-bottom:1px solid var(--border)}
+    .logo-container{display:flex;align-items:center;gap:.85rem}
+    .plc-logo{
+      width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      border-radius:10px;display:flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:1rem;color:#fff;font-family:'JetBrains Mono',monospace;
+      box-shadow:0 4px 20px var(--logo-shadow);position:relative;overflow:hidden;
+      border:1px solid rgba(34,197,94,.3);transition:box-shadow .3s;
+    }
+    .plc-logo::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+      background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);
+      animation:logo-shine 4s infinite}
+    @keyframes logo-shine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+    h1{font-size:1.45rem;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+    h1 .orgapak{background:linear-gradient(to right,var(--accent),var(--accent-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    h1 .model{background:linear-gradient(to right,var(--gold),#e8b830);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    h1 .expert{color:var(--text-muted);-webkit-text-fill-color:var(--text-muted)}
+    .subtitle{color:var(--text-muted);font-size:.72rem;letter-spacing:.05em;font-family:'JetBrains Mono',monospace}
+    .header-right{display:flex;align-items:center;gap:.75rem}
+
+    /* THEME TOGGLE */
+    .theme-toggle{position:relative;width:52px;height:28px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;cursor:pointer;transition:all .35s;overflow:hidden;flex-shrink:0}
+    .theme-toggle:hover{border-color:var(--accent);box-shadow:0 0 12px var(--logo-shadow)}
+    .theme-toggle-track{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-size:.7rem;pointer-events:none}
+    .theme-toggle-track .sun{opacity:.4;transition:opacity .3s}
+    .theme-toggle-track .moon{opacity:.4;transition:opacity .3s}
+    [data-theme="light"] .theme-toggle-track .sun{opacity:1}
+    [data-theme="light"] .theme-toggle-track .moon{opacity:.4}
+    .theme-toggle-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;background:var(--accent);border-radius:50%;transition:transform .35s cubic-bezier(.4,0,.2,1),background .3s;box-shadow:0 2px 8px var(--logo-shadow);z-index:1}
+    [data-theme="light"] .theme-toggle-thumb{transform:translateX(24px);background:var(--warning);box-shadow:0 2px 8px rgba(217,119,6,.3)}
+    .theme-toggle-stars{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
+    .theme-toggle-star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:0;transition:opacity .3s}
+    .theme-toggle-star:nth-child(1){top:6px;left:10px}.theme-toggle-star:nth-child(2){top:18px;left:8px}.theme-toggle-star:nth-child(3){top:10px;left:18px}
+    [data-theme="dark"] .theme-toggle-star{opacity:.6}
+    [data-theme="light"] .theme-toggle-stars{opacity:0}
+
+    .plc-badge{display:flex;align-items:center;gap:.5rem;background:var(--surface-2);padding:.4rem .9rem;border-radius:2rem;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;transition:background .3s,border-color .3s}
+    .plc-badge-icon{font-size:1rem}.plc-badge-text{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted)}
+    .status-indicator{display:flex;align-items:center;gap:.6rem;background:var(--surface-2);padding:.4rem .9rem;border-radius:2rem;border:1px solid var(--border);transition:background .3s,border-color .3s}
+    .status-dot{width:9px;height:9px;border-radius:50%;background:var(--text-muted);transition:all .3s}
+    .status-dot.active{background:var(--success);box-shadow:0 0 10px rgba(34,197,94,.5);animation:pulse 2s infinite}
+    .status-text{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 10px rgba(34,197,94,.5)}50%{opacity:.6;box-shadow:0 0 4px rgba(34,197,94,.2)}}
+
+    /* MODULE SELECTOR */
+    .module-selector{display:flex;flex-wrap:wrap;gap:.35rem}
+    .module-chip{padding:.25rem .6rem;border-radius:1rem;font-size:.65rem;cursor:pointer;transition:all .2s;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    .module-chip:hover{border-color:var(--accent);color:var(--text-primary)}
+    .module-chip.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+
+    /* TOOLS */
+    .tools-display{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem;min-height:1.8rem}
+    .tool-card{background:var(--surface-2);border:1px solid var(--border);padding:.35rem .7rem;border-radius:.4rem;display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-family:'JetBrains Mono',monospace;animation:tool-in .3s ease;transition:background .3s,border-color .3s}
+    @keyframes tool-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+    .tool-card.cpu{border-color:var(--accent);background:var(--accent-bg)}
+    .tool-card.io{border-color:var(--info);background:var(--info-bg)}
+    .tool-card.network{border-color:var(--success);background:var(--success-bg)}
+    .tool-card.program{border-color:var(--gold);background:var(--gold-bg)}
+    .tool-card.module{border-color:var(--warning);background:rgba(245,158,11,.08)}
+    .tool-close{margin-left:.25rem;cursor:pointer;color:var(--text-muted);transition:color .2s;font-size:.9rem;line-height:1}
+    .tool-close:hover{color:var(--danger)}
+
+    /* NAV TABS */
+    .nav-tabs{display:flex;gap:.25rem;margin-bottom:.75rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:none}
+    .nav-tabs::-webkit-scrollbar{display:none}
+    .nav-tab{
+      padding:.5rem 1rem;border-radius:.5rem;font-size:.75rem;font-weight:600;
+      cursor:pointer;transition:all .2s;border:1px solid var(--border);background:var(--surface);
+      color:var(--text-muted);white-space:nowrap;font-family:'JetBrains Mono',monospace;
+      display:flex;align-items:center;gap:.4rem;
+    }
+    .nav-tab:hover{border-color:var(--accent);color:var(--text-primary)}
+    .nav-tab.active{background:var(--tab-active-bg);border-color:var(--accent);color:var(--accent)}
+    .nav-tab svg{width:14px;height:14px}
+
+    /* MAIN */
+    main{flex:1;display:flex;flex-direction:column;gap:.75rem}
+    @media(min-width:900px){main{flex-direction:row}}
+
+    /* PANELS */
+    .panel{display:none;flex:1;flex-direction:column;gap:.75rem}
+    .panel.active{display:flex}
+    @media(min-width:900px){.panel.active{display:flex}}
+
+    .panel-card{
+      background:var(--surface);border:1px solid var(--border);border-radius:.75rem;
+      overflow:hidden;transition:background .3s,border-color .3s;
+    }
+    .panel-header{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:.65rem 1rem;border-bottom:1px solid var(--border);
+      background:var(--panel-header-bg);
+    }
+    .panel-header h3{font-size:.78rem;font-family:'JetBrains Mono',monospace;color:var(--accent);display:flex;align-items:center;gap:.4rem}
+    .panel-body{padding:1rem}
+    .panel-body.no-pad{padding:0}
+
+    /* VIDEO SECTION */
+    .video-section{flex:1;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+    .camera-wrapper{position:relative;width:100%;max-width:640px}
+    .video-container{position:relative;width:100%;aspect-ratio:4/3;border-radius:.75rem;overflow:hidden;border:2px solid var(--border);background:var(--surface);transition:all .5s cubic-bezier(.4,0,.2,1),background .3s,border-color .3s}
+    .video-container.active{border-color:var(--border-active);box-shadow:0 0 30px var(--logo-shadow),inset 0 0 30px rgba(26,107,60,.03)}
+    video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+    video[data-facing="environment"]{transform:scaleX(1)}
+    .video-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-muted);text-align:center;padding:2rem;background:var(--overlay-bg);transition:opacity .4s,background .3s}
+    .video-overlay .plc-icon{font-size:2.5rem;margin-bottom:.75rem;opacity:.6}
+    .video-overlay p{font-size:.85rem;max-width:280px;line-height:1.5}
+    .visualizer{position:absolute;bottom:.75rem;right:.75rem;width:60px;height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .visualizer-core{width:40px;height:40px;border-radius:50%;background:rgba(26,107,60,.7);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;transition:all .4s}
+    .visualizer-core.speaking{background:rgba(26,107,60,.9);animation:scale-pulse .8s infinite}
+    .visualizer-core.listening{background:rgba(59,130,246,.8);box-shadow:0 0 20px rgba(59,130,246,.4)}
+    @keyframes scale-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+    .visualizer svg{width:18px;height:18px;color:#fff}
+    .camera-button-area{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap}
+    .control-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem 1.8rem;border:none;border-radius:2rem;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);letter-spacing:.02em;box-shadow:0 6px 24px var(--btn-shadow);position:relative;overflow:hidden;backdrop-filter:blur(12px);font-family:'Outfit',sans-serif}
+    .control-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transition:left .5s}
+    .control-btn:hover::before{left:100%}.control-btn:active{transform:scale(.96)}
+    .control-btn.start{background:linear-gradient(135deg,rgba(26,107,60,.9),rgba(34,139,74,.9));color:#fff;box-shadow:0 6px 24px rgba(26,107,60,.4)}
+    .control-btn.start:hover{box-shadow:0 10px 32px rgba(26,107,60,.5);transform:translateY(-2px)}
+    .control-btn.stop{background:linear-gradient(135deg,rgba(239,68,68,.9),rgba(220,38,38,.9));color:#fff;box-shadow:0 6px 24px rgba(239,68,68,.4)}
+    .control-btn.stop:hover{box-shadow:0 10px 32px rgba(239,68,68,.5);transform:translateY(-2px)}
+    .control-btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+    .control-btn svg{width:18px;height:18px;flex-shrink:0}
+    
+    /* CAMERA SWITCH BUTTON */
+    .camera-switch-btn{
+      display:flex;align-items:center;justify-content:center;gap:.4rem;
+      padding:.55rem 1rem;border:none;border-radius:2rem;font-weight:600;font-size:.78rem;
+      cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);
+      background:rgba(255,255,255,.1);color:var(--text-primary);
+      backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);
+      font-family:'Outfit',sans-serif;
+    }
+    .camera-switch-btn:hover{
+      background:rgba(255,255,255,.18);
+      transform:translateY(-2px);
+    }
+    .camera-switch-btn:active{transform:scale(.96)}
+    .camera-switch-btn svg{width:16px;height:16px}
+    .camera-switch-btn.front-camera{
+      background:rgba(26,107,60,.3);
+      border-color:rgba(26,107,60,.4);
+    }
+    .camera-switch-btn.back-camera{
+      background:rgba(59,130,246,.3);
+      border-color:rgba(59,130,246,.4);
+    }
+    
+    .status-message{min-height:1.2rem;text-align:center;font-weight:500;font-size:.8rem;font-family:'JetBrains Mono',monospace}
+    .status-message.listening{color:var(--info)}.status-message.speaking{color:var(--accent)}.status-message.connecting{color:var(--warning)}.status-message.error{color:var(--danger)}
+
+    /* TRANSCRIPTION */
+    .transcription-section{width:100%;max-height:400px}
+    @media(min-width:900px){.transcription-section{width:360px;max-height:none}}
+    .transcription-container{background:var(--surface);backdrop-filter:blur(16px);border-radius:.75rem;border:1px solid var(--border);padding:1rem;height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;transition:background .3s,border-color .3s}
+    .transcription-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+    .transcription-header h3{color:var(--accent);font-size:.78rem;margin:0;font-family:'JetBrains Mono',monospace}
+    .transcription-actions{display:flex;gap:.35rem}
+    .action-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text-muted);border-radius:.4rem;padding:.3rem .55rem;font-size:.65rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.25rem;font-family:'JetBrains Mono',monospace}
+    .action-btn:hover{background:var(--accent-bg-hover);color:var(--text-primary);border-color:var(--accent)}
+    .action-btn.delete:hover{background:var(--danger-bg-hover);border-color:var(--danger);color:var(--danger)}
+    .action-btn.copied{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+    .action-btn.accent{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+    .action-btn svg{width:12px;height:12px}
+    .transcription-empty{color:var(--text-muted);text-align:center;padding:1.25rem;font-style:italic;font-size:.8rem}
+    .transcription-entry{display:flex;flex-direction:column;animation:msg-in .3s ease;position:relative}
+    @keyframes msg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .transcription-entry.user{align-items:flex-end}
+    .transcription-label{font-size:.55rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);margin-bottom:.15rem;padding:0 .4rem;font-family:'JetBrains Mono',monospace}
+    .transcription-bubble{max-width:85%;padding:.55rem .75rem;border-radius:.75rem;font-size:.8rem;line-height:1.45;position:relative;transition:background .3s,border-color .3s}
+    .transcription-entry.user .transcription-bubble{background:var(--bubble-user-bg);border:1px solid var(--bubble-user-border);color:var(--text-primary);border-top-right-radius:.2rem}
+    .transcription-entry.agent .transcription-bubble{background:var(--bubble-agent-bg);border:1px solid var(--bubble-agent-border);color:var(--text-primary);border-top-left-radius:.2rem}
+    .bubble-copy-btn{position:absolute;top:.25rem;right:.25rem;background:var(--copy-btn-bg);border:none;color:rgba(255,255,255,.5);border-radius:.25rem;padding:.15rem .3rem;cursor:pointer;font-size:.6rem;transition:all .2s;opacity:0;display:flex;align-items:center;gap:.15rem}
+    [data-theme="light"] .bubble-copy-btn{color:rgba(0,0,0,.4)}
+    .transcription-entry:hover .bubble-copy-btn{opacity:1}
+    .bubble-copy-btn:hover{background:var(--copy-btn-hover-bg);color:var(--text-primary)}
+    .bubble-copy-btn.copied{background:var(--success-bg);color:var(--success)}
+    .bubble-copy-btn svg{width:10px;height:10px}
+    .transcription-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem}
+    .plc-info{background:var(--surface-2);border:1px solid var(--border);border-radius:.6rem;padding:.85rem;margin-top:.4rem;transition:background .3s,border-color .3s}
+    .plc-info h3{color:var(--accent);margin-bottom:.4rem;font-size:.82rem;font-family:'JetBrains Mono',monospace}
+    .plc-info ul{margin-left:1rem;margin-top:.3rem;color:var(--text-secondary);font-size:.75rem;line-height:1.65}
+    .safety-banner{background:var(--safety-bg);border:1px solid var(--safety-border);border-radius:.5rem;padding:.5rem .75rem;margin-top:.5rem;display:flex;align-items:flex-start;gap:.5rem;transition:background .3s,border-color .3s}
+    .safety-banner .safety-icon{font-size:.9rem;flex-shrink:0;margin-top:.1rem}
+    .safety-banner p{color:var(--safety-text);font-size:.68rem;line-height:1.5;font-family:'JetBrains Mono',monospace}
+
+    /* CODE EDITOR */
+    .code-editor-wrap{position:relative;border-radius:.5rem;overflow:hidden;border:1px solid var(--border)}
+    .editor-toolbar{display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;background:var(--surface-2);border-bottom:1px solid var(--border);flex-wrap:wrap}
+    .editor-toolbar select,.editor-toolbar button{
+      background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);
+      border-radius:.35rem;padding:.3rem .6rem;font-size:.68rem;font-family:'JetBrains Mono',monospace;
+      cursor:pointer;transition:all .2s;
+    }
+    .editor-toolbar select:hover,.editor-toolbar button:hover{border-color:var(--accent);color:var(--text-primary)}
+    .editor-toolbar button.accent{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+    .code-editor{display:flex;background:var(--editor-bg);min-height:300px;max-height:450px;overflow:auto}
+    .line-numbers{padding:.75rem .5rem .75rem .75rem;text-align:right;user-select:none;color:var(--text-muted);font-size:.72rem;line-height:1.6;font-family:'JetBrains Mono',monospace;background:var(--editor-gutter);border-right:1px solid var(--border);min-width:2.5rem}
+    .code-input{
+      flex:1;padding:.75rem;border:none;background:transparent;color:var(--text-primary);
+      font-size:.72rem;line-height:1.6;font-family:'JetBrains Mono',monospace;
+      resize:none;outline:none;tab-size:2;white-space:pre;overflow:auto;
+    }
+    .code-input::placeholder{color:var(--text-muted)}
+
+    /* SIMULATION */
+    .sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem}
+    .sim-channel{
+      background:var(--surface-2);border:1px solid var(--border);border-radius:.5rem;
+      padding:.6rem;cursor:pointer;transition:all .2s;text-align:center;
+    }
+    .sim-channel:hover{border-color:var(--accent);transform:translateY(-1px)}
+    .sim-channel.on{background:var(--sim-on);border-color:var(--success)}
+    .sim-channel .sim-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:.3rem}
+    .sim-channel .sim-value{font-size:1.1rem;font-weight:700;font-family:'JetBrains Mono',monospace}
+    .sim-channel .sim-addr{font-size:.55rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-top:.2rem}
+    .sim-channel.on .sim-value{color:var(--success)}
+    .sim-channel .sim-bar{height:4px;background:var(--surface-3);border-radius:2px;margin-top:.3rem;overflow:hidden}
+    .sim-channel .sim-bar-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+    .sim-section{margin-bottom:1rem}
+    .sim-section h4{font-size:.72rem;color:var(--accent);margin-bottom:.5rem;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:.35rem}
+    .sim-analog{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;flex-wrap:wrap}
+    .sim-analog label{font-size:.65rem;font-family:'JetBrains Mono',monospace;color:var(--text-secondary);min-width:80px}
+    .sim-analog input[type=range]{flex:1;accent-color:var(--accent);height:4px;min-width:100px}
+    .sim-analog .sim-analog-val{font-size:.7rem;font-family:'JetBrains Mono',monospace;color:var(--accent);min-width:50px;text-align:right}
+
+    /* NETWORK TOPOLOGY */
+    .topology-canvas{width:100%;height:300px;background:var(--editor-bg);border-radius:.5rem;border:1px solid var(--border);position:relative;overflow:hidden}
+    .topo-node{
+      position:absolute;display:flex;flex-direction:column;align-items:center;gap:.2rem;
+      padding:.4rem .6rem;border-radius:.4rem;border:2px solid var(--border);
+      background:var(--surface-2);cursor:default;transition:all .2s;
+    }
+    .topo-node:hover{border-color:var(--accent);box-shadow:0 0 12px var(--logo-shadow)}
+    .topo-node .topo-icon{font-size:1.2rem}
+    .topo-node .topo-name{font-size:.55rem;font-family:'JetBrains Mono',monospace;color:var(--text-secondary);text-align:center}
+    .topo-node .topo-ip{font-size:.5rem;font-family:'JetBrains Mono',monospace;color:var(--text-muted)}
+    .topo-node .topo-status{width:6px;height:6px;border-radius:50%;position:absolute;top:4px;right:4px}
+    .topo-node .topo-status.online{background:var(--success);box-shadow:0 0 6px rgba(34,197,94,.5)}
+    .topo-node .topo-status.offline{background:var(--danger)}
+    .topo-line{position:absolute;background:var(--accent);opacity:.3;height:2px;transform-origin:left center;pointer-events:none}
+
+    /* ALARM TABLE */
+    .alarm-table{width:100%;border-collapse:collapse;font-size:.72rem;font-family:'JetBrains Mono',monospace}
+    .alarm-table th{text-align:left;padding:.5rem .6rem;background:var(--panel-header-bg);color:var(--accent);border-bottom:1px solid var(--border);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem}
+    .alarm-table td{padding:.45rem .6rem;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
+    .alarm-table tr:hover td{background:var(--accent-bg)}
+    .alarm-severity{display:inline-block;padding:.15rem .4rem;border-radius:.25rem;font-size:.6rem;font-weight:700;text-transform:uppercase}
+    .alarm-severity.critical{background:rgba(239,68,68,.15);color:var(--danger)}
+    .alarm-severity.warning{background:rgba(245,158,11,.15);color:var(--warning)}
+    .alarm-severity.info{background:rgba(59,130,246,.15);color:var(--info)}
+    .alarm-status{display:inline-flex;align-items:center;gap:.3rem}
+    .alarm-status .dot{width:6px;height:6px;border-radius:50%}
+    .alarm-status.active .dot{background:var(--danger);animation:pulse 1.5s infinite}
+    .alarm-status.acked .dot{background:var(--warning)}
+    .alarm-status.cleared .dot{background:var(--success)}
+
+    /* COMMISSIONING */
+    .checklist{list-style:none}
+    .checklist li{display:flex;align-items:flex-start;gap:.6rem;padding:.5rem .6rem;border-bottom:1px solid var(--border-light);font-size:.75rem;color:var(--text-secondary);cursor:pointer;transition:background .2s}
+    .checklist li:hover{background:var(--accent-bg)}
+    .checklist li .check-box{width:18px;height:18px;border:2px solid var(--border);border-radius:.25rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:.1rem}
+    .checklist li.done .check-box{background:var(--success);border-color:var(--success)}
+    .checklist li.done .check-box::after{content:'✓';color:#fff;font-size:.65rem;font-weight:700}
+    .checklist li.done{color:var(--text-muted);text-decoration:line-through}
+    .checklist li .check-text{line-height:1.4}
+
+    /* PROJECT MANAGER */
+    .project-list{display:flex;flex-direction:column;gap:.4rem}
+    .project-item{
+      display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;
+      background:var(--surface-2);border:1px solid var(--border);border-radius:.5rem;
+      cursor:pointer;transition:all .2s;
+    }
+    .project-item:hover{border-color:var(--card-hover-border);transform:translateX(2px)}
+    .project-item .proj-icon{font-size:1.2rem;flex-shrink:0}
+    .project-item .proj-info{flex:1;min-width:0}
+    .project-item .proj-name{font-size:.78rem;font-weight:600;color:var(--text-primary)}
+    .project-item .proj-meta{font-size:.62rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    .project-item .proj-actions{display:flex;gap:.3rem}
+    .project-item .proj-btn{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);border-radius:.3rem;padding:.2rem .4rem;font-size:.6rem;cursor:pointer;transition:all .2s}
+    .project-item .proj-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .project-item .proj-btn.export:hover{border-color:var(--info);color:var(--info)}
+    .project-item .proj-btn.delete:hover{border-color:var(--danger);color:var(--danger)}
+
+    /* PACKAGING PARAMS */
+    .pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
+    .pack-card{background:var(--surface-2);border:1px solid var(--border);border-radius:.5rem;padding:.7rem;transition:all .2s}
+    .pack-card:hover{border-color:var(--accent)}
+    .pack-card h5{font-size:.68rem;color:var(--accent);font-family:'JetBrains Mono',monospace;margin-bottom:.5rem;display:flex;align-items:center;gap:.3rem}
+    .pack-param{display:flex;align-items:center;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--border-light)}
+    .pack-param:last-child{border-bottom:none}
+    .pack-param label{font-size:.62rem;color:var(--text-secondary);font-family:'JetBrains Mono',monospace}
+    .pack-param input[type=range]{width:80px;accent-color:var(--accent);height:3px}
+    .pack-param .pack-val{font-size:.68rem;color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:700;min-width:45px;text-align:right}
+    .pack-param .pack-unit{font-size:.55rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    .pack-param .pack-addr{font-size:.5rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+
+    /* MAINTENANCE */
+    .maint-status{display:inline-block;padding:.15rem .4rem;border-radius:.25rem;font-size:.6rem;font-weight:700;text-transform:uppercase}
+    .maint-status.ok{background:rgba(34,197,94,.15);color:var(--success)}
+    .maint-status.due{background:rgba(245,158,11,.15);color:var(--warning)}
+    .maint-status.overdue{background:rgba(239,68,68,.15);color:var(--danger)}
+    .maint-progress{height:4px;background:var(--surface-3);border-radius:2px;margin-top:.3rem;overflow:hidden}
+    .maint-progress-fill{height:100%;border-radius:2px;transition:width .3s}
+
+    /* TREND CHART */
+    .trend-container{position:relative;height:200px;background:var(--editor-bg);border-radius:.5rem;border:1px solid var(--border);overflow:hidden}
+    .trend-svg{width:100%;height:100%}
+    .trend-grid line{stroke:var(--border-light);stroke-width:.5}
+    .trend-line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .trend-legend{display:flex;gap:1rem;margin-top:.5rem;flex-wrap:wrap}
+    .trend-legend-item{display:flex;align-items:center;gap:.3rem;font-size:.65rem;font-family:'JetBrains Mono',monospace;color:var(--text-secondary)}
+    .trend-legend-dot{width:8px;height:8px;border-radius:50%}
+
+    /* CROSS REFERENCE */
+    .xref-table{width:100%;border-collapse:collapse;font-size:.7rem;font-family:'JetBrains Mono',monospace}
+    .xref-table th{text-align:left;padding:.4rem .5rem;background:var(--panel-header-bg);color:var(--accent);border-bottom:1px solid var(--border);font-size:.6rem;text-transform:uppercase;letter-spacing:.05em}
+    .xref-table td{padding:.35rem .5rem;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
+    .xref-table tr:hover td{background:var(--accent-bg)}
+    .xref-type{display:inline-block;padding:.1rem .3rem;border-radius:.2rem;font-size:.55rem;font-weight:600}
+    .xref-type.read{background:rgba(59,130,246,.12);color:var(--info)}
+    .xref-type.write{background:rgba(26,107,60,.12);color:var(--accent)}
+    .xref-type.bit{background:rgba(34,197,94,.12);color:var(--success)}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface-2);border:1px solid var(--accent);color:var(--text-primary);padding:.6rem 1.25rem;border-radius:1.5rem;font-size:.8rem;z-index:2000;backdrop-filter:blur(16px);transition:transform .4s cubic-bezier(.4,0,.2,1),background .3s,border-color .3s;box-shadow:0 8px 32px var(--toast-shadow);display:flex;align-items:center;gap:.4rem}
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    .toast.error{border-color:var(--danger);background:rgba(30,10,10,.95)}
+    [data-theme="light"] .toast.error{background:rgba(255,240,240,.95)}
+
+    /* API DIALOG */
+    .api-key-prompt{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem;backdrop-filter:blur(8px);transition:background .3s}
+    [data-theme="light"] .api-key-prompt{background:rgba(0,0,0,.5)}
+    .api-key-dialog{background:var(--dialog-bg);border:1px solid var(--accent);border-radius:1rem;padding:1.75rem;max-width:460px;width:100%;box-shadow:0 20px 60px var(--toast-shadow);transition:background .3s}
+    .api-key-dialog h2{margin-bottom:.6rem;color:var(--accent);font-size:1.2rem}
+    .api-key-dialog p{margin-bottom:1rem;color:var(--text-secondary);font-size:.8rem;line-height:1.5}
+    .api-key-dialog input{width:100%;padding:.65rem .85rem;background:var(--bg);border:1px solid var(--border-active);border-radius:.5rem;color:var(--text-primary);font-size:.82rem;margin-bottom:.85rem;outline:none;transition:border-color .2s,background .3s,color .3s;font-family:'JetBrains Mono',monospace}
+    .api-key-dialog input:focus{border-color:var(--accent);box-shadow:0 0 12px var(--logo-shadow)}
+    .api-key-dialog .dialog-btn{width:100%;padding:.65rem;border:none;border-radius:.5rem;background:linear-gradient(135deg,var(--accent),var(--accent-glow));color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif}
+    .api-key-dialog .dialog-btn:hover{box-shadow:0 4px 20px var(--logo-shadow)}
+
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+    @media(max-width:767px){
+      .camera-wrapper{max-width:100%}h1{font-size:1.15rem}
+      .status-indicator,.plc-badge{padding:.3rem .6rem}.header-right{gap:.5rem}.plc-badge-text{display:none}
+      .nav-tabs{gap:.15rem}.nav-tab{padding:.4rem .65rem;font-size:.65rem}
+    }
+    @media(max-width:480px){.container{padding:.5rem}header{flex-wrap:wrap;gap:.5rem}.header-right{width:100%;justify-content:flex-end}}
+  </style>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a7cff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ORGAPAK NL">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <div class="plc-logo">O.R</div>
+        <div>
+          <h1><span class="orgapak">ORGAPAK</span> <span class="model">OR-T2800</span> <span class="expert">EXPERT</span></h1>
+          <p class="subtitle">// VERPAKKINGSMACHINE ASSISTENT</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="module-selector" id="moduleSelector">
+          <span class="module-chip active" data-module="general">Algemeen</span>
+          <span class="module-chip" data-module="etirage">Rekking</span>
+          <span class="module-chip" data-module="scellement">Sealen</span>
+          <span class="module-chip" data-module="coupe">Snijden</span>
+          <span class="module-chip" data-module="alimentation">Folie Toevoer</span>
+          <span class="module-chip" data-module="evacuation">Afvoer</span>
+        </div>
+        <div class="plc-badge"><span class="plc-badge-icon">📦</span><span class="plc-badge-text">IEC 61131-3</span></div>
+        <div class="theme-toggle" id="themeToggle" title="Thema wijzigen">
+          <div class="theme-toggle-stars"><span class="theme-toggle-star"></span><span class="theme-toggle-star"></span><span class="theme-toggle-star"></span></div>
+          <div class="theme-toggle-track"><span class="moon">🌙</span><span class="sun">☀️</span></div>
+          <div class="theme-toggle-thumb"></div>
+        </div>
+        <div class="status-indicator"><div class="status-dot" id="statusDot"></div><span class="status-text" id="statusText">IDLE</span></div>
+      </div>
+    </header>
+
+    <div class="tools-display" id="toolsDisplay"></div>
+
+    <!-- NAV TABS -->
+    <div class="nav-tabs" id="navTabs">
+      <span class="nav-tab active" data-panel="assistant"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg> Assistent</span>
+      <span class="nav-tab" data-panel="editor"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg> Editor</span>
+      <span class="nav-tab" data-panel="simulation"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Simuleren</span>
+      <span class="nav-tab" data-panel="packaging"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg> Verpakking</span>
+      <span class="nav-tab" data-panel="network"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0 3-4.03 3-9s-1.343-9-3-9m-9 9a9 9 0 019-9"/></svg> Netwerk</span>
+      <span class="nav-tab" data-panel="alarms"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg> Alarmen</span>
+      <span class="nav-tab" data-panel="maintenance"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg> Onderhoud</span>
+      <span class="nav-tab" data-panel="trends"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg> Trends</span>
+      <span class="nav-tab" data-panel="xref"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg> Kruisverw.</span>
+      <span class="nav-tab" data-panel="checklist"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg> Inbedrijfstelling</span>
+      <span class="nav-tab" data-panel="projects"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg> Projecten</span>
+    </div>
+
+    <!-- PANEL: ASSISTENT -->
+    <div class="panel active" id="panel-assistant">
+      <main>
+        <div class="video-section">
+          <div class="camera-wrapper">
+            <div class="video-container" id="videoContainer">
+              <video id="video" autoplay playsinline muted></video>
+              <div class="video-overlay" id="videoOverlay"><div class="plc-icon">📦</div><p>Klik op de knop hieronder om de OR-T2800 assistent te starten</p></div>
+              <div class="visualizer"><div class="visualizer-core" id="visualizerCore"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg></div></div>
+              <div class="camera-button-area">
+                <button id="cameraSwitchBtn" class="camera-switch-btn front-camera" onclick="toggleCamera()" title="Camera omschakelen">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  <span id="cameraSwitchText">Voorcamera</span>
+                </button>
+                <button id="controlBtn" class="control-btn start"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg><span id="btnText">Start OR-T2800 Expert</span></button>
+              </div>
+              <canvas id="canvas" style="display:none"></canvas>
+            </div>
+          </div>
+          <div class="status-message" id="statusMessage"></div>
+        </div>
+        <div class="transcription-section">
+          <div class="transcription-container">
+            <div class="transcription-header"><h3>🏭 ORGAPAK OR-T2800</h3><div class="transcription-actions"><button class="action-btn" id="copyAllBtn" onclick="copyAllConversation()"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> Kopieer</button><button class="action-btn delete" id="deleteAllBtn" onclick="deleteAllConversation()"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg> Verwijder</button></div></div>
+            <div class="transcription-messages" id="transcriptionMessages">
+              <div class="transcription-empty">De transcriptie verschijnt hier...</div>
+              <div class="plc-info"><h3>🏭 ORGAPAK OR-T2800</h3><p style="color:var(--text-secondary);font-size:.75rem">Ik kan u helpen met:</p><ul><li>Complete verpakkingscyclus (rekking, sealen, snijden)</li><li>Seal parameters (temperatuur, tijd, druk)</li><li>Foliebeheer (spanning, avance, telling)</li><li>PID-regeling sealbalk temperaturen</li><li>Diagnose foutcodes E001-E010</li><li>Preventief onderhoud van componenten</li><li>Productietelling en OEE-efficiëntie</li><li>Netwerkconfiguratie en HMI-communicatie</li></ul></div>
+              <div class="safety-banner"><span class="safety-icon">⚠️</span><p>Elke interventie aan de OR-T2800 moet de LOTO-procedures volgen. Controleer de noodstop en beveiliging voor elke handeling.</p></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- PANEL: CODE EDITOR -->
+    <div class="panel" id="panel-editor">
+      <div class="panel-card">
+        <div class="panel-header"><h3>📝 OR-T2800 Code Editor</h3></div>
+        <div class="panel-body no-pad">
+          <div class="code-editor-wrap">
+            <div class="editor-toolbar">
+              <select id="editorLang"><option value="ST">Structured Text</option><option value="LD">Ladder (gecommenteerd)</option><option value="FBD">FBD (gecommenteerd)</option><option value="SFC">SFC / Grafcet</option></select>
+              <select id="editorTemplate"><option value="">-- Template --</option><option value="cycle-emballage">Verpakkingscyclus</option><option value="regulation-sc">Temp. Seal Regeling</option><option value="gestion-film">Foliebeheer</option><option value="diagnostic-ort">OR-T2800 Diagnose</option><option value="comptage-prod">Productietelling</option><option value="start-stop">Start/Stop Motor</option><option value="pid-temp">PID Temperatuur</option><option value="modbus-comm">Modbus Communicatie</option><option value="alarm-handler">Alarmhandler</option><option value="analog-scale">Analoge Schaal</option></select>
+              <button class="accent" onclick="insertTemplate()">Template invoegen</button>
+              <button onclick="exportCode()">📤 Exporteren</button>
+              <button onclick="validateCode()">✅ Valideren</button>
+            </div>
+            <div class="code-editor">
+              <div class="line-numbers" id="lineNumbers">1</div>
+              <textarea class="code-input" id="codeInput" spellcheck="false" placeholder="// Schrijf uw PLC code hier...&#10;// Selecteer een template om te starten&#10;&#10;PROGRAM MainProgram&#10;VAR&#10;  bStart : BOOL;&#10;  bStop  : BOOL;&#10;  bRunning : BOOL;&#10;END_VAR&#10;&#10;bRunning := bStart AND NOT bStop;&#10;&#10;END_PROGRAM"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: SIMULATION -->
+    <div class="panel" id="panel-simulation">
+      <div class="panel-card">
+        <div class="panel-header"><h3>▶️ OR-T2800 I/O Simuleren</h3><div style="display:flex;gap:.35rem"><button class="action-btn" onclick="resetSimulation()">🔄 Reset</button><button class="action-btn" onclick="runSimulation()" id="simRunBtn">▶️ Uitvoeren</button></div></div>
+        <div class="panel-body">
+          <div class="sim-section"><h4>📥 Digitale Ingangen</h4><div class="sim-grid" id="simDI"></div></div>
+          <div class="sim-section"><h4>📤 Digitale Uitgangen</h4><div class="sim-grid" id="simDO"></div></div>
+          <div class="sim-section"><h4>📊 Analoge Ingangen</h4><div id="simAI"></div></div>
+          <div class="sim-section"><h4>📊 Analoge Uitgangen</h4><div id="simAO"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: PACKAGING -->
+    <div class="panel" id="panel-packaging">
+      <div class="panel-card">
+        <div class="panel-header"><h3>📦 OR-T2800 Verpakkingsparameters</h3><div style="display:flex;gap:.35rem"><button class="action-btn" onclick="resetPackagingParams()">🔄 Reset</button><button class="action-btn accent" onclick="applyPackagingParams()">✅ Toepassen</button></div></div>
+        <div class="panel-body">
+          <div class="pack-grid" id="packGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: NETWORK -->
+    <div class="panel" id="panel-network">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🌐 OR-T2800 Netwerktopologie</h3><button class="action-btn" onclick="refreshTopology()">🔄 Verversen</button></div>
+        <div class="panel-body">
+          <div class="topology-canvas" id="topologyCanvas"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: ALARMS -->
+    <div class="panel" id="panel-alarms">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🚨 OR-T2800 Alarmen</h3><button class="action-btn" onclick="addSampleAlarm()">+ Toevoegen</button></div>
+        <div class="panel-body no-pad">
+          <table class="alarm-table"><thead><tr><th>Tijd</th><th>Ernst</th><th>Status</th><th>Bericht</th><th>Bron</th></tr></thead><tbody id="alarmBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: MAINTENANCE -->
+    <div class="panel" id="panel-maintenance">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🔧 OR-T2800 Preventief Onderhoud</h3><button class="action-btn accent" onclick="addMaintenanceTask()">+ Toevoegen</button></div>
+        <div class="panel-body no-pad">
+          <table class="alarm-table"><thead><tr><th>Component</th><th>Interval</th><th>Laatste</th><th>Volgende</th><th>Cycli resterend</th><th>Status</th></tr></thead><tbody id="maintenanceBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: TRENDS -->
+    <div class="panel" id="panel-trends">
+      <div class="panel-card">
+        <div class="panel-header"><h3>📈 OR-T2800 Proces Trends</h3><button class="action-btn" onclick="refreshTrends()">🔄 Vernieuwen</button></div>
+        <div class="panel-body">
+          <div class="trend-container"><svg class="trend-svg" id="trendSvg"></svg></div>
+          <div class="trend-legend">
+            <span class="trend-legend-item"><span class="trend-legend-dot" style="background:var(--danger)"></span> Temp. balk boven (°C)</span>
+            <span class="trend-legend-item"><span class="trend-legend-dot" style="background:var(--info)"></span> Temp. balk onder (°C)</span>
+            <span class="trend-legend-item"><span class="trend-legend-dot" style="background:var(--success)"></span> Foliespanning (N)</span>
+            <span class="trend-legend-item"><span class="trend-legend-dot" style="background:var(--gold)"></span> Sealdruk (bar)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: CROSS REFERENCE -->
+    <div class="panel" id="panel-xref">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🔗 Kruisverwijzing</h3><input type="text" id="xrefSearch" placeholder="Zoek een variabele..." style="background:var(--surface);border:1px solid var(--border);color:var(--text-primary);border-radius:.35rem;padding:.3rem .5rem;font-size:.68rem;font-family:'JetBrains Mono',monospace;outline:none;width:180px"></div>
+        <div class="panel-body no-pad">
+          <table class="xref-table"><thead><tr><th>Variabele</th><th>Type</th><th>Toegang</th><th>Programma</th><th>Regel</th></tr></thead><tbody id="xrefBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: COMMISSIONING -->
+    <div class="panel" id="panel-checklist">
+      <div class="panel-card">
+        <div class="panel-header"><h3>✅ OR-T2800 Inbedrijfstelling</h3><span style="font-size:.65rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace" id="checkProgress">0/0</span></div>
+        <div class="panel-body"><ul class="checklist" id="checklistItems"></ul></div>
+      </div>
+    </div>
+
+    <!-- PANEL: PROJECTS -->
+    <div class="panel" id="panel-projects">
+      <div class="panel-card">
+        <div class="panel-header"><h3>📁 Projectmanager</h3><button class="action-btn accent" onclick="createNewProject()" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent)">+ Nieuw project</button></div>
+        <div class="panel-body"><div class="project-list" id="projectList"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="api-key-prompt" id="apiKeyPrompt" style="display:none">
+    <div class="api-key-dialog">
+      <h2>🔑 Gemini API-sleutel vereist</h2>
+      <p>Voer uw Gemini API-sleutel in om de OR-T2800 expert te gebruiken. U kunt deze verkrijgen via <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent)">Google AI Studio</a>.</p>
+      <input type="password" id="apiKeyInput" placeholder="Voer uw API-sleutel in...">
+      <button onclick="saveApiKey()" class="dialog-btn">Opslaan en starten</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { GoogleGenAI } from 'https://esm.sh/@google/genai@^1.34.0';
+
+    // === THEME ===
+    const savedTheme = localStorage.getItem('orgapak_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('orgapak_theme', next);
+      showToast(next === 'light' ? '☀️ Licht thema geactiveerd' : '🌙 Donker thema geactiveerd');
+    });
+
+    // === NAV TABS ===
+    document.getElementById('navTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.nav-tab');
+      if (!tab) return;
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const panel = document.getElementById('panel-' + tab.dataset.panel);
+      if (panel) panel.classList.add('active');
+    });
+
+    // === STATE ===
+    const state = {
+      status: 'IDLE', session: null, mediaStream: null,
+      audioContextIn: null, audioContextOut: null, nextStartTime: 0,
+      activeSources: new Set(), frameInterval: null,
+      currentInputTranscription: '', currentOutputTranscription: '',
+      transcriptions: [], activeTools: [], selectedModule: 'general',
+      apiKey: localStorage.getItem('orgapak_api_key'),
+      projects: JSON.parse(localStorage.getItem('orgapak_projects') || '[]'),
+      simRunning: false, simInterval: null,
+      simDI: Array(8).fill(false), simAI: [0,0,0,0],
+      alarms: [], trendsData: {temp_haut:[],temp_bas:[],tension:[],pression:[]},
+      packParams: null,
+      facingMode: 'user' // 'user' = voorcamera, 'environment' = achtercamera
+    };
+
+    // === ELEMENTS ===
+    const $ = id => document.getElementById(id);
+    const elements = {
+      statusDot:$('statusDot'),statusText:$('statusText'),statusMessage:$('statusMessage'),
+      video:$('video'),canvas:$('canvas'),videoContainer:$('videoContainer'),videoOverlay:$('videoOverlay'),
+      visualizerCore:$('visualizerCore'),transcriptionMessages:$('transcriptionMessages'),
+      toolsDisplay:$('toolsDisplay'),controlBtn:$('controlBtn'),btnText:$('btnText'),
+      apiKeyPrompt:$('apiKeyPrompt'),apiKeyInput:$('apiKeyInput'),
+      copyAllBtn:$('copyAllBtn'),deleteAllBtn:$('deleteAllBtn'),toast:$('toast'),
+      moduleSelector:$('moduleSelector'),
+      cameraSwitchBtn:$('cameraSwitchBtn'),cameraSwitchText:$('cameraSwitchText')
+    };
+
+    // === CAMERA SWITCH FUNCTIONALITY ===
+    window.toggleCamera = async function() {
+      if (state.status === 'IDLE') {
+        // Als de sessie niet actief is, schakelen we alleen de camera en tonen een preview
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        updateCameraUI();
+        
+        // Test of de camera beschikbaar is
+        try {
+          const testStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: state.facingMode, width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+          });
+          testStream.getTracks().forEach(t => t.stop());
+          showToast(state.facingMode === 'user' ? '📷 Voorcamera geselecteerd' : '📷 Achtercamera geselecteerd');
+        } catch (err) {
+          // Bij fout, terugkeren naar de andere camera
+          state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+          updateCameraUI();
+          showToast('Camera niet beschikbaar', true);
+        }
+      } else {
+        // Als de sessie actief is, moeten we herstarten met de nieuwe camera
+        showToast('Herstarten met nieuwe camera...');
+        
+        // Stop de huidige sessie
+        if (state.frameInterval) clearInterval(state.frameInterval);
+        state.session?.close();
+        state.session = null;
+        
+        // Stop de tracks van de huidige stream
+        if (state.mediaStream) {
+          state.mediaStream.getTracks().forEach(t => t.stop());
+        }
+        
+        // Stop de audio-contexten
+        state.activeSources.forEach(s => { try { s.stop(); } catch {} });
+        state.activeSources.clear();
+        state.audioContextIn?.close();
+        state.audioContextOut?.close();
+        
+        // Schakel camera
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        updateCameraUI();
+        
+        // Herstart de sessie met de nieuwe camera
+        updateStatus('IDLE');
+        elements.controlBtn.className = 'control-btn stop';
+        elements.btnText.textContent = 'Stop de Expert';
+        
+        await startSession();
+      }
+    };
+    
+    function updateCameraUI() {
+      // Update de knop en videostijl
+      if (state.facingMode === 'user') {
+        elements.cameraSwitchBtn.className = 'camera-switch-btn front-camera';
+        elements.cameraSwitchText.textContent = 'Voorcamera';
+        elements.video.setAttribute('data-facing', 'user');
+      } else {
+        elements.cameraSwitchBtn.className = 'camera-switch-btn back-camera';
+        elements.cameraSwitchText.textContent = 'Achtercamera';
+        elements.video.setAttribute('data-facing', 'environment');
+      }
+    }
+
+    // === MODULE SELECTOR ===
+    elements.moduleSelector.addEventListener('click', (e) => {
+      const chip = e.target.closest('.module-chip');
+      if (!chip) return;
+      document.querySelectorAll('.module-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      state.selectedModule = chip.dataset.module;
+      const names = { general:'Algemeen', etirage:'Rekking Groep', scellement:'Sealen Groep', coupe:'Snijden Groep', alimentation:'Folie Toevoer', evacuation:'Afvoer' };
+      showToast(`Module: ${names[state.selectedModule] || state.selectedModule}`);
+    });
+
+    // === TOAST ===
+    let toastTimeout;
+    function showToast(msg, isError = false) {
+      clearTimeout(toastTimeout);
+      elements.toast.innerHTML = msg;
+      elements.toast.className = 'toast' + (isError ? ' error' : '');
+      requestAnimationFrame(() => elements.toast.classList.add('show'));
+      toastTimeout = setTimeout(() => elements.toast.classList.remove('show'), 2500);
+    }
+
+    // === COPY ===
+    function formatConversation() {
+      if (!state.transcriptions.length) return '';
+      const lines = ['=== ORGAPAK OR-T2800 Expert ===', `Datum: ${new Date().toLocaleString('nl-NL')}`, `Module: ${state.selectedModule}`, ''];
+      state.transcriptions.forEach(e => { lines.push(`${e.role === 'user' ? '👤 Operator' : '🏭 Expert'}: ${e.text}`, ''); });
+      return lines.join('\n');
+    }
+    window.copyAllConversation = async () => {
+      if (!state.transcriptions.length) { showToast('Niets te kopiëren', true); return; }
+      try { await navigator.clipboard.writeText(formatConversation()); elements.copyAllBtn.classList.add('copied'); elements.copyAllBtn.innerHTML = '✅ Gekopieerd!'; showToast('Gekopieerd'); setTimeout(() => { elements.copyAllBtn.classList.remove('copied'); elements.copyAllBtn.innerHTML = 'Kopieer'; }, 2000); } catch { showToast('Gekopieerd'); }
+    };
+    window.deleteAllConversation = () => {
+      if (!state.transcriptions.length) return;
+      state.transcriptions = []; state.currentInputTranscription = ''; state.currentOutputTranscription = '';
+      updateTranscriptions(); showToast('Verwijderd');
+    };
+    window.copySingleMessage = async (text, btn) => {
+      try { await navigator.clipboard.writeText(text); } catch {}
+      btn.classList.add('copied'); showToast('Gekopieerd');
+      setTimeout(() => btn.classList.remove('copied'), 2000);
+    };
+
+    // === AUDIO ===
+    function encode(bytes) { let b = ''; for (let i = 0; i < bytes.byteLength; i++) b += String.fromCharCode(bytes[i]); return btoa(b); }
+    function decode(b64) { const s = atob(b64), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+    async function decodeAudioData(data, ctx, sr, ch) { const d = new Int16Array(data.buffer), fc = d.length / ch, buf = ctx.createBuffer(ch, fc, sr); for (let c = 0; c < ch; c++) { const cd = buf.getChannelData(c); for (let i = 0; i < fc; i++) cd[i] = d[i * ch + c] / 32768.0; } return buf; }
+    function createPcmBlob(data) { const i16 = new Int16Array(data.length); for (let i = 0; i < data.length; i++) i16[i] = Math.max(-1, Math.min(1, data[i])) * 32767; return { data: encode(new Uint8Array(i16.buffer)), mimeType: 'audio/pcm;rate=16000' }; }
+    function blobToBase64(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); }); }
+
+    // === UI ===
+    function updateStatus(s) {
+      state.status = s; elements.statusText.textContent = s;
+      elements.statusDot.classList.toggle('active', s !== 'IDLE');
+      elements.statusMessage.className = 'status-message ' + s.toLowerCase();
+      elements.statusMessage.textContent = { IDLE:'', CONNECTING:'Verbinden...', LISTENING:'Luisteren...', SPEAKING:'OR-T2800 Expert...', ERROR:'Fout' }[s] || '';
+      elements.videoContainer.classList.toggle('active', s !== 'IDLE');
+      elements.videoOverlay.style.display = s === 'IDLE' ? 'flex' : 'none';
+      elements.visualizerCore.className = 'visualizer-core';
+      if (s === 'SPEAKING') elements.visualizerCore.classList.add('speaking');
+      if (s === 'LISTENING') elements.visualizerCore.classList.add('listening');
+    }
+
+    function updateTools() {
+      elements.toolsDisplay.innerHTML = state.activeTools.map(t =>
+        `<div class="tool-card ${t.category||'cpu'}"><span>${t.icon}</span><span>${t.name}</span><span style="color:var(--text-muted)">(${t.type})</span><span class="tool-close" onclick="removeTool('${t.id}')">&times;</span></div>`
+      ).join('');
+    }
+
+    function updateTranscriptions() {
+      const msgs = elements.transcriptionMessages;
+      if (!state.transcriptions.length) {
+        msgs.innerHTML = `<div class="transcription-empty">De transcriptie verschijnt hier...</div><div class="plc-info"><h3>🏭 ORGAPAK OR-T2800</h3><p style="color:var(--text-secondary);font-size:.75rem">Ik kan u helpen met:</p><ul><li>Complete verpakkingscyclus (rekking, sealen, snijden)</li><li>Seal parameters (temperatuur, tijd, druk)</li><li>Foliebeheer (spanning, avance, telling)</li><li>PID-regeling sealbalk temperaturen</li><li>Diagnose foutcodes E001-E010</li><li>Preventief onderhoud van componenten</li><li>Productietelling en OEE-efficiëntie</li></ul></div><div class="safety-banner"><span class="safety-icon">⚠️</span><p>Elke interventie aan de OR-T2800 moet de LOTO-procedures volgen.</p></div>`;
+        return;
+      }
+      msgs.innerHTML = state.transcriptions.map(e => `<div class="transcription-entry ${e.role}"><div class="transcription-label">${e.role === 'user' ? 'Operator' : 'ORGAPAK OR-T2800'}</div><div class="transcription-bubble">${e.text}<button class="bubble-copy-btn" onclick="copySingleMessage(\`${e.text.replace(/`/g,'\\`').replace(/\\/g,'\\\\')}\`,this)" title="Kopieer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div></div>`).join('');
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    // === CODE EDITOR ===
+    const codeInput = $('codeInput'), lineNumbers = $('lineNumbers');
+    function updateLineNumbers() {
+      const lines = codeInput.value.split('\n').length;
+      lineNumbers.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+    }
+    codeInput.addEventListener('input', updateLineNumbers);
+    codeInput.addEventListener('scroll', () => { lineNumbers.scrollTop = codeInput.scrollTop; });
+    codeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') { e.preventDefault(); const s = codeInput.selectionStart; codeInput.value = codeInput.value.substring(0, s) + '  ' + codeInput.value.substring(codeInput.selectionEnd); codeInput.selectionStart = codeInput.selectionEnd = s + 2; updateLineNumbers(); }
+    });
+
+    // === TEMPLATES OR-T2800 ===
+    const templates = {
+      'cycle-emballage': {
+        ST: `PROGRAM CycleVerpakking
+VAR
+  // Machinestatussen
+  iPhase : INT := 0;
+  bAutoMode : BOOL := TRUE;
+  bStart : BOOL;
+  bStop : BOOL;
+  bEmergency : BOOL;
+  bRunning : BOOL;
+
+  // Sensoren
+  bSensorEntry : BOOL;       // Product instroom sensor
+  bSensorPosition : BOOL;    // Product in positie
+  bSensorFilmOK : BOOL;      // Folie gedetecteerd
+  bSensorSealOK : BOOL;      // Sealing gecontroleerd
+  bSensorExit : BOOL;        // Product uitgestoten
+
+  // Actoren
+  bClampDown : BOOL;         // Klem omlaag
+  bClampUp : BOOL;           // Klem omhoog
+  bFilmAdvance : BOOL;       // Folie vooruit
+  bSealBarClose : BOOL;      // Sealbalk sluiten
+  bSealHeat : BOOL;          // Sealen verwarming
+  bCutBlade : BOOL;          // Snijmes
+  bConveyorIn : BOOL;        // Instroomconvoyeur
+  bConveyorOut : BOOL;       // Uitstroomconvoyeur
+  bStretchEngage : BOOL;     // Folie rekking
+
+  // Tijdrelais
+  tPhaseTimer : TON;
+  tFilmAdvanceTime : TIME := T#3s;
+  tSealTime : TIME := T#2s500;
+  tCoolTime : TIME := T#1s500;
+  tCutTime : TIME := T#500ms;
+  tClampTime : TIME := T#800ms;
+
+  // Tellingen
+  iCycleCount : INT;
+  iRejectCount : INT;
+
+  // Alarmen
+  bAlarmNoFilm : BOOL;
+  bAlarmSealFail : BOOL;
+  bAlarmJam : BOOL;
+  bAlarmTempLow : BOOL;
+END_VAR
+
+// === Veiligheid ===
+IF bEmergency THEN
+  bRunning := FALSE;
+  bClampDown := FALSE;
+  bSealBarClose := FALSE;
+  bSealHeat := FALSE;
+  bFilmAdvance := FALSE;
+  bCutBlade := FALSE;
+  iPhase := 0;
+END_IF;
+
+// === Start/stop commando ===
+IF bStart AND NOT bStop AND NOT bEmergency THEN
+  bRunning := TRUE;
+ELSIF bStop THEN
+  bRunning := FALSE;
+  iPhase := 0;
+END_IF;
+
+// === Machinetoestandsmachine cyclus ===
+IF bRunning AND bAutoMode THEN
+  CASE iPhase OF
+    0: // Wachten op product
+      bConveyorIn := TRUE;
+      bConveyorOut := FALSE;
+      IF bSensorEntry THEN
+        bConveyorIn := FALSE;
+        iPhase := 1;
+      END_IF;
+
+    1: // Positionering
+      bConveyorIn := TRUE;
+      IF bSensorPosition THEN
+        bConveyorIn := FALSE;
+        iPhase := 2;
+      END_IF;
+
+    2: // Klem omlaag
+      bClampDown := TRUE;
+      tPhaseTimer(IN := TRUE, PT := tClampTime);
+      IF tPhaseTimer.Q THEN
+        tPhaseTimer(IN := FALSE);
+        iPhase := 3;
+      END_IF;
+
+    3: // Folie vooruit
+      bFilmAdvance := TRUE;
+      bStretchEngage := TRUE;
+      tPhaseTimer(IN := TRUE, PT := tFilmAdvanceTime);
+      IF tPhaseTimer.Q THEN
+        tPhaseTimer(IN := FALSE);
+        bFilmAdvance := FALSE;
+        iPhase := 4;
+      END_IF;
+
+    4: // Sealen
+      bSealBarClose := TRUE;
+      bSealHeat := TRUE;
+      tPhaseTimer(IN := TRUE, PT := tSealTime);
+      IF tPhaseTimer.Q THEN
+        tPhaseTimer(IN := FALSE);
+        iPhase := 5;
+      END_IF;
+
+    5: // Koeling
+      bSealHeat := FALSE;
+      tPhaseTimer(IN := TRUE, PT := tCoolTime);
+      IF tPhaseTimer.Q THEN
+        tPhaseTimer(IN := FALSE);
+        bSealBarClose := FALSE;
+        iPhase := 6;
+      END_IF;
+
+    6: // Snijden
+      bCutBlade := TRUE;
+      tPhaseTimer(IN := TRUE, PT := tCutTime);
+      IF tPhaseTimer.Q THEN
+        tPhaseTimer(IN := FALSE);
+        bCutBlade := FALSE;
+        bStretchEngage := FALSE;
+        iPhase := 7;
+      END_IF;
+
+    7: // Klem omhoog + afvoer
+      bClampDown := FALSE;
+      bClampUp := TRUE;
+      bConveyorOut := TRUE;
+      IF bSensorExit THEN
+        iCycleCount := iCycleCount + 1;
+        bClampUp := FALSE;
+        bConveyorOut := FALSE;
+        iPhase := 0;
+      END_IF;
+  END CASE;
+END IF;
+
+// === Alarmen ===
+bAlarmNoFilm := bRunning AND NOT bSensorFilmOK AND iPhase >= 3;
+bAlarmJam := bSensorEntry AND bSensorPosition AND NOT bRunning;
+
+END_PROGRAM`,
+        LD: `// === Verpakkingscyclus OR-T2800 (Ladder) ===
+//
+// Rung 1: Veiligheid Noodstop
+// ---| |---+---(RST)---
+// bEmergency  bRunning
+//
+// Rung 2: Cyclust starten
+// ---| |---|/|---|/|---(SET)---
+// bStart  bStop  bEmergency  bRunning
+//
+// Rung 3: Fase 0 - Instroomconvoyeur
+// ---| |---|/|---( )---
+// bRunning  Ph!=0  bConvIn
+//
+// Rung 4: Fase 2 - Klem omlaag
+// ---| |=2---( )---[TON]---
+//           bClampDown  tClamp
+//
+// Rung 5: Fase 3 - Folie vooruit
+// ---| |=3---( )---( )---[TON]---
+//          bFilmAdv  bStretch  tFilm
+//
+// Rung 6: Fase 4 - Sealen
+// ---| |=4---( )---( )---[TON]---
+//          bSealBar  bSealHeat  tSeal
+//
+// Rung 7: Fase 6 - Snijden
+// ---| |=6---( )---[TON]---
+//          bCutBlade  tCut
+//
+// Rung 8: Fase 7 - Afvoer
+// ---| |=7---( )---( )---
+//          bClampUp  bConvOut
+//
+// Rung 9: Cyclustelling
+// ---| |=7---|P|---[CTU]---
+//          bSensorExit  ctCycles
+//
+// Rung 10: Alarm geen folie
+// ---| |---|/|---|>=|---( )---
+// bRunning  bFilmOK  Ph>=3  bAlarmNoFilm`
+      },
+
+      'regulation-sc': {
+        ST: `PROGRAM SealTempRegeling
+VAR
+  // Analoge ingangen (0-27648)
+  iTempBalkBovenRaw : INT;
+  iTempBalkOnderRaw : INT;
+
+  // Gemeten temperaturen (°C)
+  rTempBalkBovenPV : REAL;
+  rTempBalkOnderPV : REAL;
+
+  // Stelwaarden
+  rTempSPBoven : REAL := 180.0;
+  rTempSPOnder : REAL := 175.0;
+
+  // PID uitgangen (0-100%)
+  rOutBoven : REAL;
+  rOutOnder : REAL;
+
+  // PID Balk Boven
+  rKp_H : REAL := 3.0;
+  rTi_H : TIME := T#12s;
+  rTd_H : TIME := T#2s;
+  rError_H : REAL;
+  rIntegral_H : REAL := 0.0;
+  rLastError_H : REAL := 0.0;
+
+  // PID Balk Onder
+  rKp_B : REAL := 3.0;
+  rTi_B : TIME := T#12s;
+  rTd_B : TIME := T#2s;
+  rError_B : REAL;
+  rIntegral_B : REAL := 0.0;
+  rLastError_B : REAL := 0.0;
+
+  rdt : REAL := 0.1;  // 100ms cyclus
+
+  // Status
+  bReadyToSeal : BOOL;
+  bTempBovenOK : BOOL;
+  bTempOnderOK : BOOL;
+  rTolerance : REAL := 5.0;
+
+  // Alarmen
+  bTempAlarmHigh : BOOL;
+  bTempAlarmLow : BOOL;
+
+  // Uitgangen
+  iOutBovenRaw : INT;
+  iOutOnderRaw : INT;
+  bHeaterBoven : BOOL;
+  bHeaterOnder : BOOL;
+END_VAR
+
+// Analoge conversie (0-27648 → 0-400°C)
+rTempBalkBovenPV := INT_TO_REAL(iTempBalkBovenRaw) / 27648.0 * 400.0;
+rTempBalkOnderPV := INT_TO_REAL(iTempBalkOnderRaw) / 27648.0 * 400.0;
+
+// --- PID Balk Boven ---
+rError_H := rTempSPBoven - rTempBalkBovenPV;
+IF rOutBoven > 0.0 AND rOutBoven < 100.0 THEN
+  rIntegral_H := rIntegral_H + rError_H * rdt;
+END_IF;
+rOutBoven := rKp_H * (rError_H
+  + rIntegral_H / TIME_TO_REAL(rTi_H)
+  + (rError_H - rLastError_H) / rdt * TIME_TO_REAL(rTd_H));
+rLastError_H := rError_H;
+IF rOutBoven > 100.0 THEN rOutBoven := 100.0; END_IF;
+IF rOutBoven < 0.0 THEN rOutBoven := 0.0; END_IF;
+
+// --- PID Balk Onder ---
+rError_B := rTempSPOnder - rTempBalkOnderPV;
+IF rOutOnder > 0.0 AND rOutOnder < 100.0 THEN
+  rIntegral_B := rIntegral_B + rError_B * rdt;
+END_IF;
+rOutOnder := rKp_B * (rError_B
+  + rIntegral_B / TIME_TO_REAL(rTi_B)
+  + (rError_B - rLastError_B) / rdt * TIME_TO_REAL(rTd_B));
+rLastError_B := rError_B;
+IF rOutOnder > 100.0 THEN rOutOnder := 100.0; END_IF;
+IF rOutOnder < 0.0 THEN rOutOnder := 0.0; END_IF;
+
+// Analoge uitgangen
+iOutBovenRaw := REAL_TO_INT(rOutBoven / 100.0 * 27648.0);
+iOutOnderRaw := REAL_TO_INT(rOutOnder / 100.0 * 27648.0);
+bHeaterBoven := rOutBoven > 5.0;
+bHeaterOnder := rOutOnder > 5.0;
+
+// Temperatuur gereed controle
+bTempBovenOK := ABS(rTempBalkBovenPV - rTempSPBoven) <= rTolerance;
+bTempOnderOK := ABS(rTempBalkOnderPV - rTempSPOnder) <= rTolerance;
+bReadyToSeal := bTempBovenOK AND bTempOnderOK;
+
+// Alarmen
+bTempAlarmHigh := rTempBalkBovenPV > (rTempSPBoven + 20.0)
+  OR rTempBalkOnderPV > (rTempSPOnder + 20.0);
+bTempAlarmLow := rTempBalkBovenPV < (rTempSPBoven - 30.0)
+  OR rTempBalkOnderPV < (rTempSPOnder - 30.0);
+
+END_PROGRAM`
+      },
+
+      'gestion-film': {
+        ST: `PROGRAM FolieBeheerORT2800
+VAR
+  // Sensoren
+  bFilmPresent : BOOL;
+  bFilmEnd : BOOL;
+  bFilmTensionOK : BOOL;
+  iFilmEncoderCount : INT;
+
+  // Berekeningen
+  rFilmUsed_m : REAL;
+  rFilmRemaining_m : REAL;
+
+  // Rolparameters
+  rBobineLength_m : REAL := 500.0;
+  rFilmWidth_mm : REAL := 450.0;
+  rFilmThickness_u : REAL := 20.0;
+  iEncoderPPR : INT := 1024;
+  rPulleyDiam_mm : REAL := 80.0;
+
+  // Spanningregeling
+  rTensionSP : REAL := 15.0;
+  rTensionPV : REAL;
+  rBrakeOutput : REAL;
+  rTensionError : REAL;
+  rKp_T : REAL := 1.5;
+  rPrevError : REAL := 0.0;
+
+  // Statussen
+  bFilmFeedActive : BOOL;
+  bAutoTension : BOOL := TRUE;
+
+  // Alarmen
+  bAlarmFilmEnd : BOOL;
+  bAlarmTensionHigh : BOOL;
+  bAlarmTensionLow : BOOL;
+  bAlarmFilmJam : BOOL;
+  rWarnThreshold : REAL := 50.0;
+END_VAR
+
+// Folieverbruik berekening
+rFilmUsed_m := INT_TO_REAL(iFilmEncoderCount)
+  / INT_TO_REAL(iEncoderPPR)
+  * 3.14159 * rPulleyDiam_mm / 1000.0;
+rFilmRemaining_m := rBobineLength_m - rFilmUsed_m;
+
+// Automatische spanningregeling
+IF bAutoTension AND bFilmFeedActive THEN
+  rTensionError := rTensionSP - rTensionPV;
+  rBrakeOutput := rBrakeOutput + rKp_T * rTensionError
+    - 0.3 * (rTensionError - rPrevError);
+  rPrevError := rTensionError;
+  IF rBrakeOutput > 100.0 THEN rBrakeOutput := 100.0; END_IF;
+  IF rBrakeOutput < 0.0 THEN rBrakeOutput := 0.0; END_IF;
+END_IF;
+
+// Alarmen
+bAlarmFilmEnd := rFilmRemaining_m <= 0.0;
+bAlarmTensionHigh := rTensionPV > (rTensionSP * 1.5);
+bAlarmTensionLow := rTensionPV < (rTensionSP * 0.5)
+  AND bFilmFeedActive;
+bAlarmFilmJam := bFilmFeedActive AND NOT bFilmPresent;
+
+END_PROGRAM`
+      },
+
+      'diagnostic-ort': {
+        ST: `PROGRAM DiagnoseORT2800
+VAR
+  // Modulestatussen
+  bModRekkingOK : BOOL;
+  bModSealenOK : BOOL;
+  bModSnijdenOK : BOOL;
+  bModToevoerOK : BOOL;
+  bModAfvoerOK : BOOL;
+
+  // Temperaturen
+  rTempBalkBoven : REAL;
+  rTempBalkOnder : REAL;
+  rTempMotorRekking : REAL;
+  rTempMotorConvoyeur : REAL;
+
+  // Motorstromen
+  rCurrentRekking : REAL;
+  rCurrentConvoyeur : REAL;
+  rCurrentSnijden : REAL;
+
+  // Tellers
+  iTotalCycles : INT;
+  iCyclesSinceMaint : INT;
+
+  // Drempelwaarden
+  rMaxTempMotor : REAL := 80.0;
+  rMaxCurrent : REAL := 8.0;
+  iMaintCycles : INT := 10000;
+
+  // Globale status
+  iMachineStatus : INT;
+  bAllModulesOK : BOOL;
+  bMaintenanceDue : BOOL;
+  sStatusMsg : STRING[80];
+
+  // Storingsoverzicht
+  aFaultHist : ARRAY[0..19] OF STRUCT
+    tTimestamp : STRING[20];
+    iFaultCode : INT;
+    sDesc : STRING[80];
+  END_STRUCT;
+  iFaultIdx : INT := 0;
+END_VAR
+
+bAllModulesOK := bModRekkingOK AND bModSealenOK
+  AND bModSnijdenOK AND bModToevoerOK
+  AND bModAfvoerOK;
+
+bMaintenanceDue := iCyclesSinceMaint >= iMaintCycles;
+
+IF NOT bAllModulesOK THEN
+  iMachineStatus := 2;
+  sStatusMsg := 'Module storing gedetecteerd';
+ELSIF bMaintenanceDue THEN
+  iMachineStatus := 3;
+  sStatusMsg := 'Preventief onderhoud vereist';
+ELSIF rTempMotorRekking > rMaxTempMotor
+  OR rTempMotorConvoyeur > rMaxTempMotor THEN
+  iMachineStatus := 2;
+  sStatusMsg := 'Motor oververhitting';
+ELSIF rCurrentRekking > rMaxCurrent THEN
+  iMachineStatus := 2;
+  sStatusMsg := 'Overstroom gedetecteerd';
+ELSE
+  iMachineStatus := 1;
+  sStatusMsg := 'Machine operationeel';
+END_IF;
+
+END_PROGRAM`
+      },
+
+      'comptage-prod': {
+        ST: `PROGRAM Productietelling
+VAR
+  // Tellers
+  iCyclesOK : INT;
+  iCyclesReject : INT;
+  iCyclesTotal : INT;
+
+  // Detectie
+  bProductDetected : BOOL;
+  bProductGood : BOOL;
+  bProductReject : BOOL;
+
+  // Berekeningen
+  rCyclesPerMinute : REAL;
+  rEfficiency : REAL;
+  rRejectRate : REAL;
+
+  // Doelstellingen
+  iTargetCount : INT := 1000;
+  rTargetCPM : REAL := 12.0;
+
+  // CPM-venster
+  aCycleTimes : ARRAY[0..59] OF TIME;
+  iCycleIdx : INT := 0;
+
+  // Alarmen
+  bTargetReached : BOOL;
+  bLowSpeed : BOOL;
+  bHighRejectRate : BOOL;
+  rRejectThreshold : REAL := 5.0;
+END_VAR
+
+IF bProductDetected AND NOT bProductReject THEN
+  iCyclesOK := iCyclesOK + 1;
+ELSIF bProductDetected AND bProductReject THEN
+  iCyclesReject := iCyclesReject + 1;
+END IF;
+iCyclesTotal := iCyclesOK + iCyclesReject;
+
+IF iCyclesTotal > 0 THEN
+  rRejectRate := INT_TO_REAL(iCyclesReject)
+    / INT_TO_REAL(iCyclesTotal) * 100.0;
+  rEfficiency := INT_TO_REAL(iCyclesOK)
+    / INT_TO_REAL(iCyclesTotal) * 100.0;
+END IF;
+
+bTargetReached := iCyclesOK >= iTargetCount;
+bLowSpeed := rCyclesPerMinute < (rTargetCPM * 0.8);
+bHighRejectRate := rRejectRate > rRejectThreshold;
+
+END_PROGRAM`
+      },
+
+      'start-stop': {
+        ST: `PROGRAM StartStopMotor
+VAR
+  bStartBtn : BOOL;
+  bStopBtn : BOOL;
+  bEmergency : BOOL;
+  bMotorRun : BOOL;
+  tOverload : TON;
+  iOverloadSet : INT := 5000;
+END_VAR
+
+IF bEmergency THEN
+  bMotorRun := FALSE;
+ELSIF bStartBtn AND NOT bStopBtn THEN
+  bMotorRun := TRUE;
+ELSIF bStopBtn THEN
+  bMotorRun := FALSE;
+END IF;
+
+tOverload(IN := bMotorRun, PT := INT_TO_TIME(iOverloadSet));
+IF tOverload.Q THEN
+  bMotorRun := FALSE;
+END IF;
+
+END_PROGRAM`,
+        LD: `// === Start/Stop Motor (Ladder) ===
+// Rung 1: Start commando
+// ---| |---|/|---|/|---------(SET)---
+//  bStart  bStop  bEmergency   bMotorRun
+//
+// Rung 2: Stop commando
+// ---| |-----------------------------(RST)---
+//  bStop                              bMotorRun
+//
+// Rung 3: Noodstop
+// ---| |-----------------------------(RST)---
+//  bEmergency                         bMotorRun
+//
+// Rung 4: Overbelasting timer
+// ---| |---[TON]---------------------
+// bMotorRun  tOverload
+//            PT: T#5s
+//
+// Rung 5: Overbelasting alarm
+// ---| |---------( )---
+// tOverload.Q  bAlarm`
+      },
+
+      'pid-temp': {
+        ST: `PROGRAM PidTemperatuur
+VAR
+  iTempRaw : INT;
+  rTempPV : REAL;
+  rTempSP : REAL := 180.0;
+  rTempOut : REAL;
+  iOutRaw : INT;
+  rKp : REAL := 2.5;
+  rTi : TIME := T#15s;
+  rTd : TIME := T#3s;
+  rError : REAL;
+  rIntegral : REAL := 0.0;
+  rDerivative : REAL;
+  rLastError : REAL := 0.0;
+  rdt : REAL := 0.1;
+  bAutoMode : BOOL := TRUE;
+  bHeating : BOOL;
+  bAlarmHigh : BOOL;
+  bAlarmLow : BOOL;
+END_VAR
+
+rTempPV := INT_TO_REAL(iTempRaw) / 27648.0 * 500.0;
+
+IF bAutoMode THEN
+  rError := rTempSP - rTempPV;
+  IF rTempOut > 0.0 AND rTempOut < 100.0 THEN
+    rIntegral := rIntegral + rError * rdt;
+  END IF;
+  rDerivative := (rError - rLastError) / rdt;
+  rLastError := rError;
+  rTempOut := rKp * (rError + rIntegral / TIME_TO_REAL(rTi) + rDerivative * TIME_TO_REAL(rTd));
+  IF rTempOut > 100.0 THEN rTempOut := 100.0; END IF;
+  IF rTempOut < 0.0 THEN rTempOut := 0.0; END IF;
+END IF;
+
+iOutRaw := REAL_TO_INT(rTempOut / 100.0 * 27648.0);
+bHeating := rTempOut > 5.0;
+bAlarmHigh := rTempPV > (rTempSP + 20.0);
+bAlarmLow := rTempPV < (rTempSP - 20.0);
+
+END_PROGRAM`
+      },
+
+      'modbus-comm': {
+        ST: `PROGRAM ModbusCommunicatie
+VAR
+  aHoldingReg : ARRAY[0..99] OF INT;
+  aInputReg : ARRAY[0..49] OF INT;
+  aCoils : ARRAY[0..31] OF BOOL;
+  bCommRequest : BOOL;
+  bCommDone : BOOL;
+  bCommError : BOOL;
+  iErrorCode : INT;
+  iSlaveAddr : INT := 1;
+  iFunctionCode : INT := 3;
+  iStartAddr : INT := 40001;
+  rTemperature : REAL;
+  rPressure : REAL;
+  bPumpStatus : BOOL;
+  tCommWatchdog : TON;
+  bCommTimeout : BOOL;
+END_VAR
+
+bCommRequest := TRUE;
+// MB_CLIENT(REQ := bCommRequest, MB_ADDR := iSlaveAddr,
+//   FC := iFunctionCode, DATA_ADDR := iStartAddr,
+//   DATA := aHoldingReg, DONE => bCommDone,
+//   ERR => bCommError, ERR_ID => iErrorCode);
+
+rTemperature := INT_TO_REAL(aHoldingReg[0]) / 10.0;
+rPressure := INT_TO_REAL(aHoldingReg[1]) / 100.0;
+bPumpStatus := aCoils[0];
+
+tCommWatchdog(IN := bCommRequest AND NOT bCommDone, PT := T#5s);
+bCommTimeout := tCommWatchdog.Q;
+
+END_PROGRAM`
+      },
+
+      'alarm-handler': {
+        ST: `PROGRAM AlarmHandlerORT2800
+VAR
+  bTempHigh : BOOL;
+  bEStop : BOOL;
+  bDriveFault : BOOL;
+  bCommLoss : BOOL;
+  bFilmEnd : BOOL;
+  bSealFail : BOOL;
+  bJamDetected : BOOL;
+  bPressLow : BOOL;
+
+  aAlarms : ARRAY[0..15] OF STRUCT
+    bActive : BOOL;
+    bAcked : BOOL;
+    bCleared : BOOL;
+    iSeverity : INT;
+    tTimestamp : TIME;
+    sMessage : STRING[80];
+  END_STRUCT;
+
+  bAnyAlarm : BOOL;
+  bCriticalAlarm : BOOL;
+  iAlarmCount : INT;
+  bHorn : BOOL;
+  bBeaconRed : BOOL;
+  bBeaconYellow : BOOL;
+  bAckButton : BOOL;
+END_VAR
+
+aAlarms[0].bActive := bEStop;
+aAlarms[0].iSeverity := 1;
+aAlarms[0].sMessage := 'Noodstop geactiveerd';
+
+aAlarms[1].bActive := bDriveFault;
+aAlarms[1].iSeverity := 1;
+aAlarms[1].sMessage := 'Aandrijfstoring';
+
+aAlarms[2].bActive := bTempHigh;
+aAlarms[2].iSeverity := 2;
+aAlarms[2].sMessage := 'Sealbalk temperatuur hoog';
+
+aAlarms[3].bActive := bFilmEnd;
+aAlarms[3].iSeverity := 2;
+aAlarms[3].sMessage := 'Folie einde';
+
+aAlarms[4].bActive := bJamDetected;
+aAlarms[4].iSeverity := 1;
+aAlarms[4].sMessage := 'Folie vastgelopen';
+
+aAlarms[5].bActive := bSealFail;
+aAlarms[5].iSeverity := 2;
+aAlarms[5].sMessage := 'Seal defect';
+
+aAlarms[6].bActive := bCommLoss;
+aAlarms[6].iSeverity := 2;
+aAlarms[6].sMessage := 'Communicatieverlies';
+
+aAlarms[7].bActive := bPressLow;
+aAlarms[7].iSeverity := 2;
+aAlarms[7].sMessage := 'Lucht druk onvoldoende';
+
+IF bAckButton THEN
+  FOR i := 0 TO 15 DO
+    IF aAlarms[i].bActive THEN aAlarms[i].bAcked := TRUE; END IF;
+  END FOR;
+END IF;
+
+bAnyAlarm := FALSE;
+bCriticalAlarm := FALSE;
+iAlarmCount := 0;
+FOR i := 0 TO 15 DO
+  IF aAlarms[i].bActive AND NOT aAlarms[i].bCleared THEN
+    bAnyAlarm := TRUE;
+    iAlarmCount := iAlarmCount + 1;
+    IF aAlarms[i].iSeverity = 1 THEN bCriticalAlarm := TRUE; END IF;
+  END IF;
+END FOR;
+
+bHorn := bAnyAlarm AND NOT aAlarms[0].bAcked;
+bBeaconRed := bCriticalAlarm;
+bBeaconYellow := bAnyAlarm AND NOT bCriticalAlarm;
+
+END_PROGRAM`
+      },
+
+      'analog-scale': {
+        ST: `PROGRAM AnalogeSchalingORT2800
+VAR
+  iRaw420mA : INT;
+  iRaw010V : INT;
+  rTempCelsius : REAL;
+  rPressureBar : REAL;
+  rLevelPercent : REAL;
+  rScaleMin : REAL := -20.0;
+  rScaleMax : REAL := 150.0;
+  rRawMin420 : REAL := 5530.0;
+  rRawMax420 : REAL := 27648.0;
+  rRawReal : REAL;
+  rFiltered : REAL;
+  rAlpha : REAL := 0.1;
+  rPrevFiltered : REAL;
+END_VAR
+
+rRawReal := INT_TO_REAL(iRaw420mA);
+IF rRawReal < rRawMin420 THEN rRawReal := rRawMin420; END IF;
+rTempCelsius := (rRawReal - rRawMin420)
+  / (rRawMax420 - rRawMin420)
+  * (rScaleMax - rScaleMin) + rScaleMin;
+
+rPressureBar := INT_TO_REAL(iRaw010V) / 27648.0 * 16.0;
+
+rFiltered := rAlpha * rTempCelsius + (1.0 - rAlpha) * rPrevFiltered;
+rPrevFiltered := rFiltered;
+
+IF rTempCelsius > 200.0 THEN rTempCelsius := 200.0; END IF;
+IF rTempCelsius < -50.0 THEN rTempCelsius := -50.0; END IF;
+
+END_PROGRAM`
+      }
+    };
+
+    window.insertTemplate = () => {
+      const lang = $('editorLang').value;
+      const tpl = $('editorTemplate').value;
+      if (!tpl || !templates[tpl]) { showToast('Selecteer een template', true); return; }
+      codeInput.value = templates[tpl][lang] || templates[tpl]['ST'];
+      updateLineNumbers();
+      showToast('Template ingevoegd');
+    };
+
+    window.exportCode = () => {
+      const code = codeInput.value;
+      if (!code.trim()) { showToast('Geen code om te exporteren', true); return; }
+      const blob = new Blob([code], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ort2800_${$('editorLang').value}_${Date.now()}.st`;
+      a.click();
+      showToast('Code geëxporteerd');
+    };
+
+    window.validateCode = () => {
+      const code = codeInput.value;
+      if (!code.trim()) { showToast('Geen code om te valideren', true); return; }
+      const issues = [];
+      if (code.includes('PROGRAM') && !code.includes('END_PROGRAM')) issues.push('END_PROGRAM ontbreekt');
+      if (code.includes('VAR') && !code.includes('END_VAR')) issues.push('END_VAR ontbreekt');
+      if (code.includes('IF') && !code.includes('END_IF')) issues.push('END_IF ontbreekt');
+      if (code.includes('CASE') && !code.includes('END_CASE')) issues.push('END_CASE ontbreekt');
+      if (code.includes('FOR') && !code.includes('END_FOR')) issues.push('END_FOR ontbreekt');
+      if (issues.length) { showToast('⚠️ ' + issues.join(', '), true); }
+      else { showToast('✅ Geldige syntaxis'); }
+    };
+
+    // === PACKAGING PARAMETERS ===
+    function initPackagingParams() {
+      state.packParams = [
+        {
+          icon: '📏', title: 'Product Afmetingen',
+          params: [
+            { label: 'Lengte', min: 50, max: 800, value: 300, unit: 'mm', addr: 'DB10.DBD0' },
+            { label: 'Breedte', min: 50, max: 600, value: 200, unit: 'mm', addr: 'DB10.DBD4' },
+            { label: 'Hoogte', min: 10, max: 400, value: 150, unit: 'mm', addr: 'DB10.DBD8' },
+            { label: 'Max gewicht', min: 0.1, max: 50, value: 5, unit: 'kg', addr: 'DB10.DBD12' }
+          ]
+        },
+        {
+          icon: '🔥', title: 'Sealen',
+          params: [
+            { label: 'Temp. balk boven', min: 80, max: 250, value: 180, unit: '°C', addr: 'DB20.DBD0' },
+            { label: 'Temp. balk onder', min: 80, max: 250, value: 175, unit: '°C', addr: 'DB20.DBD4' },
+            { label: 'Sealtijd', min: 0.5, max: 10, value: 2.5, unit: 's', addr: 'DB20.DBD8' },
+            { label: 'Sealdruk', min: 1, max: 8, value: 4, unit: 'bar', addr: 'DB20.DBD12' },
+            { label: 'Koeltijd', min: 0.5, max: 8, value: 1.5, unit: 's', addr: 'DB20.DBD16' }
+          ]
+        },
+        {
+          icon: '📦', title: 'Folie',
+          params: [
+            { label: 'Foliespanning', min: 5, max: 40, value: 15, unit: 'N', addr: 'DB30.DBD0' },
+            { label: 'Folie vooruit', min: 100, max: 1000, value: 450, unit: 'mm', addr: 'DB30.DBD4' },
+            { label: 'Foliebreedte', min: 200, max: 800, value: 450, unit: 'mm', addr: 'DB30.DBD8' },
+            { label: 'Foliedikte', min: 10, max: 50, value: 20, unit: 'µm', addr: 'DB30.DBD12' }
+          ]
+        },
+        {
+          icon: '⚡', title: 'Machinesnelheden',
+          params: [
+            { label: 'Convoyeursnelheid', min: 5, max: 30, value: 12, unit: 'm/min', addr: 'DB40.DBD0' },
+            { label: 'Reksnelheid', min: 10, max: 100, value: 50, unit: '%', addr: 'DB40.DBD4' },
+            { label: 'Doelcycli/min', min: 4, max: 20, value: 12, unit: 'CPM', addr: 'DB40.DBD8' }
+          ]
+        },
+        {
+          icon: '✂️', title: 'Snijden',
+          params: [
+            { label: 'Mes omlaag tijd', min: 0.2, max: 3, value: 0.5, unit: 's', addr: 'DB50.DBD0' },
+            { label: 'Mes omhoog tijd', min: 0.2, max: 3, value: 0.5, unit: 's', addr: 'DB50.DBD4' },
+            { label: 'Snijdruk', min: 2, max: 8, value: 5, unit: 'bar', addr: 'DB50.DBD8' }
+          ]
+        },
+        {
+          icon: '🔧', title: 'Pneumatisch',
+          params: [
+            { label: 'Hoofddruk', min: 4, max: 10, value: 6, unit: 'bar', addr: 'DB60.DBD0' },
+            { label: 'Klemdruk', min: 2, max: 8, value: 4, unit: 'bar', addr: 'DB60.DBD4' },
+            { label: 'Daalsnelheid', min: 10, max: 100, value: 60, unit: '%', addr: 'DB60.DBD8' }
+          ]
+        }
+      ];
+
+      renderPackagingParams();
+    }
+
+    function renderPackagingParams() {
+      const grid = $('packGrid');
+      grid.innerHTML = state.packParams.map((section, si) => `
+        <div class="pack-card">
+          <h5>${section.icon} ${section.title}</h5>
+          ${section.params.map((p, pi) => `
+            <div class="pack-param">
+              <label>${p.label}</label>
+              <input type="range" min="${p.min}" max="${p.max}" value="${p.value}"
+                     step="${p.max > 10 ? 1 : 0.1}"
+                     oninput="updatePackParam(${si},${pi},this.value)">
+              <span class="pack-val">${p.value}</span>
+              <span class="pack-unit">${p.unit}</span>
+              <span class="pack-addr">${p.addr}</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    window.updatePackParam = (si, pi, val) => {
+      state.packParams[si].params[pi].value = parseFloat(val);
+      const card = $('packGrid').children[si];
+      const paramDiv = card.querySelectorAll('.pack-param')[pi];
+      paramDiv.querySelector('.pack-val').textContent = val;
+    };
+
+    window.resetPackagingParams = () => {
+      initPackagingParams();
+      showToast('Parameters gereset');
+    };
+
+    window.applyPackagingParams = () => {
+      showToast('✅ Parameters toegepast op machine');
+    };
+
+    // === SIMULATION ===
+    function initSimulation() {
+      const diLabels = ['Product instroom', 'Product positie', 'Folie aanwezig', 'Folie einde',
+        'Seal sensor', 'Snijsensor', 'Uitstroom sensor', 'Noodstop'];
+      const diAddrs = ['I 0.0', 'I 0.1', 'I 0.2', 'I 0.3', 'I 0.4', 'I 0.5', 'I 0.6', 'I 0.7'];
+      const diGrid = $('simDI');
+      diGrid.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const ch = document.createElement('div');
+        ch.className = 'sim-channel' + (state.simDI[i] ? ' on' : '');
+        ch.innerHTML = `<div class="sim-label">${diLabels[i]}</div><div class="sim-value">${state.simDI[i] ? 'AAN' : 'UIT'}</div><div class="sim-addr">${diAddrs[i]}</div>`;
+        ch.addEventListener('click', () => { state.simDI[i] = !state.simDI[i]; initSimulation(); });
+        diGrid.appendChild(ch);
+      }
+
+      const doLabels = ['Instroomconvoyeur', 'Klem omlaag', 'Folie vooruit', 'Sealbalk sluiten',
+        'Seal verwarming', 'Snijmes', 'Klem omhoog', 'Uitstroomconvoyeur'];
+      const doAddrs = ['Q 0.0', 'Q 0.1', 'Q 0.2', 'Q 0.3', 'Q 0.4', 'Q 0.5', 'Q 0.6', 'Q 0.7'];
+      const doGrid = $('simDO');
+      doGrid.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const val = state.simRunning && state.simDI[i];
+        const ch = document.createElement('div');
+        ch.className = 'sim-channel' + (val ? ' on' : '');
+        ch.innerHTML = `<div class="sim-label">${doLabels[i]}</div><div class="sim-value">${val ? 'AAN' : 'UIT'}</div><div class="sim-addr">${doAddrs[i]}</div>`;
+        doGrid.appendChild(ch);
+      }
+
+      const aiLabels = ['Temp. balk boven', 'Temp. balk onder', 'Foliespanning', 'Luchtdruk'];
+      const aiAddrs = ['IW 64', 'IW 66', 'IW 68', 'IW 70'];
+      const aiDiv = $('simAI');
+      aiDiv.innerHTML = state.simAI.map((v, i) => `
+        <div class="sim-analog">
+          <label>${aiLabels[i]}</label>
+          <input type="range" min="0" max="27648" value="${v}" oninput="updateSimAI(${i},this.value)">
+          <span class="sim-analog-val">${v}</span>
+          <span style="font-size:.5rem;color:var(--text-muted)">${aiAddrs[i]}</span>
+        </div>
+      `).join('');
+
+      const aoLabels = ['Verwarming boven uit', 'Verwarming onder uit', 'Folie rem', 'Convoyeur aandrijving'];
+      const aoAddrs = ['QW 80', 'QW 82', 'QW 84', 'QW 86'];
+      const aoDiv = $('simAO');
+      aoDiv.innerHTML = state.simAI.map((v, i) => `
+        <div class="sim-analog">
+          <label>${aoLabels[i]}</label>
+          <input type="range" min="0" max="27648" value="${state.simRunning ? v : 0}" disabled>
+          <span class="sim-analog-val">${state.simRunning ? v : 0}</span>
+          <span style="font-size:.5rem;color:var(--text-muted)">${aoAddrs[i]}</span>
+        </div>
+      `).join('');
+    }
+
+    window.updateSimAI = (i, v) => { state.simAI[i] = parseInt(v); initSimulation(); };
+    window.resetSimulation = () => { state.simDI = Array(8).fill(false); state.simAI = [0,0,0,0]; state.simRunning = false; if (state.simInterval) clearInterval(state.simInterval); initSimulation(); $('simRunBtn').innerHTML = '▶️ Uitvoeren'; showToast('Simulatie gereset'); };
+    window.runSimulation = () => {
+      state.simRunning = !state.simRunning;
+      $('simRunBtn').innerHTML = state.simRunning ? '⏸️ Pauze' : '▶️ Uitvoeren';
+      if (state.simRunning) {
+        state.simInterval = setInterval(() => {
+          for (let i = 0; i < 4; i++) state.simAI[i] = Math.min(27648, Math.max(0, state.simAI[i] + Math.floor(Math.random() * 200 - 100)));
+          initSimulation();
+        }, 500);
+      } else { clearInterval(state.simInterval); }
+      initSimulation();
+    };
+
+    // === NETWORK TOPOLOGY ===
+    function buildTopology() {
+      const canvas = $('topologyCanvas');
+      const w = canvas.offsetWidth, h = canvas.offsetHeight;
+      const nodes = [
+        { icon: '🏭', name: 'PLC S7-1500', ip: '192.168.1.10', x: w/2-40, y: 20, online: true },
+        { icon: '🔀', name: 'Industrieel Switch', ip: '192.168.1.1', x: w/2-40, y: 100, online: true },
+        { icon: '🖥️', name: 'HMI OR-T2800', ip: '192.168.1.20', x: 30, y: 180, online: true },
+        { icon: '📡', name: 'ET200SP Remote I/O', ip: '192.168.1.30', x: w/2-40, y: 180, online: true },
+        { icon: '⚡', name: 'Rekking Aandrijving', ip: '192.168.1.40', x: w-130, y: 180, online: true },
+        { icon: '📊', name: 'SCADA Supervisie', ip: '192.168.1.50', x: w/2-40, y: 260, online: true },
+        { icon: '🌡️', name: 'Temp. Regelaars', ip: '192.168.1.60', x: 30, y: 260, online: true },
+        { icon: '🖨️', name: 'Label Printer', ip: '192.168.1.70', x: w-130, y: 260, online: false }
+      ];
+      canvas.innerHTML = '';
+      for (let i = 1; i < nodes.length; i++) {
+        const parent = nodes[Math.min(i, 2)];
+        const line = document.createElement('div');
+        line.className = 'topo-line';
+        const dx = nodes[i].x - parent.x, dy = nodes[i].y - parent.y;
+        const len = Math.sqrt(dx*dx + dy*dy);
+        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+        line.style.cssText = `left:${parent.x+40}px;top:${parent.y+20}px;width:${len}px;transform:rotate(${angle}deg)`;
+        canvas.appendChild(line);
+      }
+      nodes.forEach(n => {
+        const node = document.createElement('div');
+        node.className = 'topo-node';
+        node.style.cssText = `left:${n.x}px;top:${n.y}px`;
+        node.innerHTML = `<span class="topo-status ${n.online?'online':'offline'}"></span><span class="topo-icon">${n.icon}</span><span class="topo-name">${n.name}</span><span class="topo-ip">${n.ip}</span>`;
+        canvas.appendChild(node);
+      });
+    }
+    window.refreshTopology = () => { buildTopology(); showToast('Topologie ververst'); };
+
+    // === ALARMS ===
+    function initAlarms() {
+      state.alarms = [
+        { time: '14:32:05', severity: 'critical', status: 'active', message: 'E001 - Noodstop geactiveerd', source: 'E-STOP-01' },
+        { time: '14:31:48', severity: 'warning', status: 'acked', message: 'E002 - Temp. balk boven hoog (198°C)', source: 'SEAL-TMP-H' },
+        { time: '14:30:12', severity: 'critical', status: 'active', message: 'E004 - Folie vastgelopen', source: 'FILM-JAM-01' },
+        { time: '14:28:55', severity: 'info', status: 'cleared', message: 'E003 - Folie einde - Rol vervangen', source: 'FILM-END' },
+        { time: '14:25:30', severity: 'critical', status: 'cleared', message: 'E005 - Rekking aandrijfstoring F0001', source: 'DRV-ETG' },
+        { time: '14:20:18', severity: 'warning', status: 'acked', message: 'E007 - Luchtdruk laag (3.8 bar)', source: 'PNEU-PRES' },
+        { time: '14:15:42', severity: 'warning', status: 'active', message: 'E009 - Convoyeur motortemp. (82°C)', source: 'MTR-CNV' },
+        { time: '14:10:05', severity: 'info', status: 'cleared', message: 'Cyclus 5000 bereikt - Onderhoud aanbevolen', source: 'MAINT-CTR' }
+      ];
+      renderAlarms();
+    }
+    function renderAlarms() {
+      $('alarmBody').innerHTML = state.alarms.map(a => `<tr><td>${a.time}</td><td><span class="alarm-severity ${a.severity}">${a.severity}</span></td><td><span class="alarm-status ${a.status}"><span class="dot"></span>${a.status}</span></td><td>${a.message}</td><td>${a.source}</td></tr>`).join('');
+    }
+    window.addSampleAlarm = () => {
+      const msgs = ['E002 - Temp. balk onder buiten bereik', 'E006 - Product positie sensor defect', 'E008 - Snijmes defect', 'E010 - HMI communicatie verloren', 'E007 - Luchtdruk onvoldoende'];
+      const srcs = ['SEAL-TMP-B', 'POS-SNS-01', 'CUT-BLD-01', 'HMI-COMM', 'PNEU-PRES'];
+      const i = Math.floor(Math.random() * msgs.length);
+      const now = new Date().toLocaleTimeString('nl-NL', { hour12: false });
+      state.alarms.unshift({ time: now, severity: Math.random() > 0.5 ? 'warning' : 'critical', status: 'active', message: msgs[i], source: srcs[i] });
+      renderAlarms(); showToast('Alarm toegevoegd');
+    };
+
+    // === MAINTENANCE ===
+    function initMaintenance() {
+      const tasks = [
+        { comp: 'Sealbalken (boven/onder)', interval: '500h / Maandelijks', last: '2025-04-01', next: '2025-05-01', remaining: 120, total: 500, status: 'due' },
+        { comp: 'Snijmessen', interval: '1000h / Kwartaallijks', last: '2025-03-15', next: '2025-06-15', remaining: 650, total: 1000, status: 'ok' },
+        { comp: 'Rekwalsen', interval: '2000h / Halfjaarlijks', last: '2025-01-10', next: '2025-07-10', remaining: 1200, total: 2000, status: 'ok' },
+        { comp: 'Transportriemen', interval: '1500h / Kwartaallijks', last: '2025-02-20', next: '2025-05-20', remaining: 50, total: 1500, status: 'overdue' },
+        { comp: 'Pneumatische filters', interval: 'Maandelijks', last: '2025-04-10', next: '2025-05-10', remaining: 180, total: 720, status: 'ok' },
+        { comp: 'Eindschakelaars', interval: 'Kwartaallijks', last: '2025-03-01', next: '2025-06-01', remaining: 500, total: 2160, status: 'ok' },
+        { comp: 'Keten smering', interval: 'Wekelijks', last: '2025-04-14', next: '2025-04-21', remaining: 24, total: 168, status: 'due' },
+        { comp: 'Noodstop controle', interval: 'Maandelijks', last: '2025-04-05', next: '2025-05-05', remaining: 300, total: 720, status: 'ok' },
+        { comp: 'Temp. sensoren kalibratie', interval: 'Kwartaallijks', last: '2025-03-20', next: '2025-06-20', remaining: 600, total: 2160, status: 'ok' },
+        { comp: 'Elektrokleppen controle', interval: 'Maandelijks', last: '2025-04-08', next: '2025-05-08', remaining: 250, total: 720, status: 'ok' }
+      ];
+
+      $('maintenanceBody').innerHTML = tasks.map(t => {
+        const pct = (t.remaining / t.total) * 100;
+        const barColor = t.status === 'ok' ? 'var(--success)' : t.status === 'due' ? 'var(--warning)' : 'var(--danger)';
+        return `<tr>
+          <td>${t.comp}</td>
+          <td>${t.interval}</td>
+          <td>${t.last}</td>
+          <td>${t.next}</td>
+          <td>
+            <span style="font-size:.65rem;font-family:'JetBrains Mono',monospace">${t.remaining}h resterend</span>
+            <div class="maint-progress"><div class="maint-progress-fill" style="width:${pct}%;background:${barColor}"></div></div>
+          </td>
+          <td><span class="maint-status ${t.status}">${t.status === 'ok' ? 'OK' : t.status === 'due' ? 'AANDACHT' : 'DRINGEND'}</span></td>
+        </tr>`;
+      }).join('');
+    }
+    window.addMaintenanceTask = () => {
+      showToast('Functionaliteit te implementeren met onderhoudsysteem');
+    };
+
+    // === TRENDS ===
+    function generateTrendData() {
+      const n = 60;
+      state.trendsData = { temp_haut: [], temp_bas: [], tension: [], pression: [] };
+      for (let i = 0; i < n; i++) {
+        state.trendsData.temp_haut.push(175 + Math.sin(i * 0.15) * 8 + Math.random() * 3);
+        state.trendsData.temp_bas.push(170 + Math.sin(i * 0.12 + 1) * 7 + Math.random() * 3);
+        state.trendsData.tension.push(15 + Math.sin(i * 0.1 + 2) * 3 + Math.random() * 1);
+        state.trendsData.pression.push(4 + Math.sin(i * 0.08 + 3) * 0.5 + Math.random() * 0.2);
+      }
+    }
+    function renderTrends() {
+      const svg = $('trendSvg');
+      const w = svg.clientWidth || 600, h = svg.clientHeight || 200;
+      const pad = { t: 15, r: 10, b: 20, l: 40 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const datasets = [
+        { key: 'temp_haut', color: 'var(--danger)', min: 150, max: 200 },
+        { key: 'temp_bas', color: 'var(--info)', min: 150, max: 200 },
+        { key: 'tension', color: 'var(--success)', min: 5, max: 30 },
+        { key: 'pression', color: 'var(--gold)', min: 2, max: 6 }
+      ];
+      let html = '';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph / 4) * i;
+        html += `<line class="trend-grid" x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}"/>`;
+      }
+      datasets.forEach(ds => {
+        const data = state.trendsData[ds.key];
+        if (!data || !data.length) return;
+        const points = data.map((v, i) => {
+          const x = pad.l + (i / (data.length - 1)) * pw;
+          const y = pad.t + ph - ((v - ds.min) / (ds.max - ds.min)) * ph;
+          return `${x},${y}`;
+        });
+        html += `<polyline class="trend-line" points="${points.join(' ')}" style="stroke:${ds.color}"/>`;
+      });
+      svg.innerHTML = html;
+    }
+    window.refreshTrends = () => { generateTrendData(); renderTrends(); showToast('Trends vernieuwd'); };
+
+    // === CROSS REFERENCE ===
+    function initXref() {
+      const data = [
+        { var: 'bRunning', type: 'BOOL', access: 'write', prog: 'CycleVerpakking', line: 55 },
+        { var: 'bRunning', type: 'BOOL', access: 'read', prog: 'HMI_Display', line: 8 },
+        { var: 'bRunning', type: 'BOOL', access: 'bit', prog: 'AlarmHandler', line: 22 },
+        { var: 'rTempBalkBovenPV', type: 'REAL', access: 'read', prog: 'SealTempRegeling', line: 12 },
+        { var: 'rTempBalkBovenPV', type: 'REAL', access: 'write', prog: 'AnalogeIngang', line: 5 },
+        { var: 'rTempBalkBovenPV', type: 'REAL', access: 'read', prog: 'DataLogger', line: 30 },
+        { var: 'iCycleCount', type: 'INT', access: 'write', prog: 'CycleVerpakking', line: 95 },
+        { var: 'iCycleCount', type: 'INT', access: 'read', prog: 'Productietelling', line: 18 },
+        { var: 'bEmergency', type: 'BOOL', access: 'read', prog: 'CycleVerpakking', line: 33 },
+        { var: 'bEmergency', type: 'BOOL', access: 'bit', prog: 'Veiligheidslogica', line: 7 },
+        { var: 'bEmergency', type: 'BOOL', access: 'read', prog: 'AlarmHandler', line: 42 },
+        { var: 'rFolieResterend_m', type: 'REAL', access: 'write', prog: 'FolieBeheer', line: 20 },
+        { var: 'rFolieResterend_m', type: 'REAL', access: 'read', prog: 'HMI_Status', line: 8 },
+        { var: 'bReadyToSeal', type: 'BOOL', access: 'write', prog: 'SealTempRegeling', line: 45 },
+        { var: 'bReadyToSeal', type: 'BOOL', access: 'read', prog: 'CycleVerpakking', line: 40 },
+        { var: 'bSensorEntry', type: 'BOOL', access: 'read', prog: 'CycleVerpakking', line: 55 },
+        { var: 'bSensorEntry', type: 'BOOL', access: 'bit', prog: 'DiagnoseORT', line: 12 },
+        { var: 'iMachineStatus', type: 'INT', access: 'write', prog: 'DiagnoseORT', line: 38 },
+        { var: 'iMachineStatus', type: 'INT', access: 'read', prog: 'HMI_Display', line: 3 },
+        { var: 'rTensionPV', type: 'REAL', access: 'write', prog: 'FolieBeheer', line: 15 }
+      ];
+      renderXref(data);
+      $('xrefSearch').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        renderXref(data.filter(d => d.var.toLowerCase().includes(q) || d.prog.toLowerCase().includes(q)));
+      });
+    }
+    function renderXref(data) {
+      $('xrefBody').innerHTML = data.map(d => `<tr><td>${d.var}</td><td>${d.type}</td><td><span class="xref-type ${d.access}">${d.access}</span></td><td>${d.prog}</td><td>${d.line}</td></tr>`).join('');
+    }
+
+    // === COMMISSIONING CHECKLIST ===
+    function initChecklist() {
+      const items = [
+        'Elektrische voeding 400V draaistroom + nul + aarde controleren',
+        'Persluchtvoorziening controleren (6 bar min, droog en gefilterd)',
+        'I/O-bedrading volgens OR-T2800 schema controleren',
+        'Aardverbinding machineframe controleren',
+        'Programma downloaden naar PLC (TIA Portal)',
+        'Netwerkconfiguratie controleren (IP, masker, gateway)',
+        'Elke digitale ingang testen (sensoren, knoppen, eindschakelaars)',
+        'Elke digitale uitgang testen (magneetkleppen, motoren, lampjes)',
+        'Temperatuursensoren sealbalken kalibreren',
+        'Foliespanningsensor kalibreren',
+        'Rekkingeenheid werking testen (motor + rollen)',
+        'Snijsysteem testen (omlawaag, snijden, omhoog)',
+        'Sealbalken controleren (omhoog, omlaag, druk)',
+        'Sealtemperaturen instellen volgens folietype',
+        'Complete verpakkingsvolgorde testen in stap-voor-stap modus',
+        'Noodstop testen op alle werkstations',
+        'Beveiligingsbarrières en vergrendeling controleren',
+        'Automatische modus testen op lage snelheid',
+        'Automatische modus testen op nominale snelheid',
+        'Productietelling en sortering goed/afval controleren',
+        'HMI communicatie testen (schermen, recepten, alarmen)',
+        'Supervisiesysteem communicatie controleren',
+        '100 productiecycli test uitvoeren',
+        'Sealkwaliteit controleren (dichtheid, sterkte)',
+        'Parameters aanpassen indien nodig (temperatuur, tijd, druk)',
+        'Operators trainen in machinegebruik',
+        'Definitief programma en documentatie opslaan',
+        'Inbedrijfstellingrapport OR-T2800 opstellen',
+        'Validatieondertekening door productieverantwoordelijke'
+      ];
+      const saved = JSON.parse(localStorage.getItem('orgapak_checklist') || '[]');
+      const list = $('checklistItems');
+      list.innerHTML = items.map((item, i) => `<li class="${saved.includes(i)?'done':''}" onclick="toggleCheck(this,${i})"><span class="check-box"></span><span class="check-text">${item}</span></li>`).join('');
+      updateCheckProgress();
+    }
+    window.toggleCheck = (el, idx) => {
+      el.classList.toggle('done');
+      const saved = JSON.parse(localStorage.getItem('orgapak_checklist') || '[]');
+      if (el.classList.contains('done')) { if (!saved.includes(idx)) saved.push(idx); }
+      else { const p = saved.indexOf(idx); if (p > -1) saved.splice(p, 1); }
+      localStorage.setItem('orgapak_checklist', JSON.stringify(saved));
+      updateCheckProgress();
+    };
+    function updateCheckProgress() {
+      const total = $('checklistItems').children.length;
+      const done = $('checklistItems').querySelectorAll('.done').length;
+      $('checkProgress').textContent = `${done}/${total}`;
+    }
+
+    // === PROJECT MANAGER ===
+    function initProjects() {
+      if (!state.projects.length) {
+        state.projects = [
+          { id: 'p1', name: 'OR-T2800 Lijn A - PE Folie', vendor: 'siemens', lang: 'ST', created: '2025-04-10', modified: '2025-04-18', programs: 8 },
+          { id: 'p2', name: 'OR-T2800 Lijn B - PVC Folie', vendor: 'siemens', lang: 'ST', created: '2025-03-22', modified: '2025-04-15', programs: 6 },
+          { id: 'p3', name: 'OR-T2800 Lijn C - Stretch Folie', vendor: 'siemens', lang: 'ST', created: '2025-02-14', modified: '2025-04-12', programs: 10 }
+        ];
+        saveProjects();
+      }
+      renderProjects();
+    }
+    function saveProjects() { localStorage.setItem('orgapak_projects', JSON.stringify(state.projects)); }
+    function renderProjects() {
+      $('projectList').innerHTML = state.projects.map(p => `<div class="project-item"><span class="proj-icon">📦</span><div class="proj-info"><div class="proj-name">${p.name}</div><div class="proj-meta">${p.vendor} · ${p.lang} · ${p.programs} programma's · Gewijzigd: ${p.modified}</div></div><div class="proj-actions"><button class="proj-btn" onclick="openProject('${p.id}')">Openen</button><button class="proj-btn export" onclick="exportProject('${p.id}')">Export</button><button class="proj-btn delete" onclick="deleteProject('${p.id}')">Verwijder</button></div></div>`).join('');
+    }
+    window.createNewProject = () => {
+      const name = prompt('Naam nieuw OR-T2800 project:');
+      if (!name) return;
+      state.projects.unshift({ id: 'p' + Date.now(), name, vendor: 'siemens', lang: 'ST', created: new Date().toISOString().split('T')[0], modified: new Date().toISOString().split('T')[0], programs: 0 });
+      saveProjects(); renderProjects(); showToast('Project aangemaakt');
+    };
+    window.openProject = (id) => {
+      const p = state.projects.find(x => x.id === id);
+      if (p) {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+        document.querySelector('[data-panel="editor"]').classList.add('active');
+        $('panel-editor').classList.add('active');
+        codeInput.value = `// === Project: ${p.name} ===\n// ORGAPAK OR-T2800\n// Taal: ${p.lang}\n// Gemaakt: ${p.created}\n// Gewijzigd: ${p.modified}\n\nPROGRAM MainProgram\nVAR\n  // Project variabelen OR-T2800\n  bStart : BOOL;\n  bStop : BOOL;\n  bEmergency : BOOL;\n  bRunning : BOOL;\nEND_VAR\n\n// === Veiligheid ===\nIF bEmergency THEN bRunning := FALSE; END_IF;\n\n// === Commando ===\nIF bStart AND NOT bStop THEN bRunning := TRUE;\nELSIF bStop THEN bRunning := FALSE;\nEND_IF;\n\nEND_PROGRAM`;
+        updateLineNumbers();
+        showToast(`Project "${p.name}" geopend`);
+      }
+    };
+    window.exportProject = (id) => {
+      const p = state.projects.find(x => x.id === id);
+      if (!p) return;
+      const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${p.name.replace(/\s+/g, '_')}.json`; a.click();
+      showToast('Project geëxporteerd');
+    };
+    window.deleteProject = (id) => {
+      if (!confirm('Dit project verwijderen?')) return;
+      state.projects = state.projects.filter(x => x.id !== id); saveProjects(); renderProjects(); showToast('Project verwijderd');
+    };
+
+    // === PLC TOOLS ===
+    async function handleFunctionCall(fc) {
+      if (fc.name === 'listPlcHardware') {
+        const hw = [
+          { id:'s7-1500',name:'S7-1500 CPU 1516-3',type:'CPU',category:'cpu',icon:'🏭' },
+          { id:'sm-ai8',name:'SM 531 AI 8x16bit',type:'Analoge Ingang',category:'io',icon:'📊' },
+          { id:'sm-aq4',name:'SM 532 AQ 4x16bit',type:'Analoge Uitgang',category:'io',icon:'📊' },
+          { id:'sm-di32',name:'SM 521 DI 32x24VDC',type:'Digitale Ingang',category:'io',icon:'📥' },
+          { id:'sm-dq32',name:'SM 522 DQ 32x24VDC',type:'Digitale Uitgang',category:'io',icon:'📤' },
+          { id:'cm-pn',name:'CM 1542-1 Profinet',type:'Communicatie',category:'network',icon:'🌐' },
+          { id:'et200sp',name:'ET200SP Remote I/O',type:'Gedistribueerde I/O',category:'io',icon:'📡' },
+          { id:'g120',name:'SINAMICS G120 Rekking',type:'Aandrijving',category:'network',icon:'⚡' }
+        ];
+        state.activeTools = hw.slice(0, 4); updateTools();
+        return { status: 'success', devices: hw, message: `${hw.length} OR-T2800 modules` };
+      }
+      if (fc.name === 'createPlcProgram') {
+        const { name, language, description } = fc.args;
+        const lang = language || 'ST';
+        const tpl = templates['cycle-emballage'];
+        const code = tpl[lang] || tpl['ST'];
+        const tool = { id: Math.random().toString(36).substr(2, 6), name: name || 'Programma', type: lang, category: 'program', icon: '📝' };
+        state.activeTools.push(tool); updateTools();
+        return { status: 'success', name: tool.name, language: lang, code, message: `Programma "${tool.name}" aangemaakt` };
+      }
+      if (fc.name === 'getPlcDocumentation') {
+        const topic = (fc.args.topic || '').toLowerCase();
+        const docs = {
+          timers: { title: 'Timers (TON, TOF, TP)', content: 'TON: Timer Inschakelvertraging. TOF: Timer Uitschakelvertraging. TP: Timer Puls.', example: 'tDelay(IN := bSensor, PT := T#5s, Q => bAlarm, ET => tElapsed);' },
+          counters: { title: 'Tellers (CTU, CTD, CTUD)', content: 'CTU: Optellend. CTD: Aftellend. CTUD: Bidirectioneel.', example: 'ctCounter(CU := bPulse, R := bReset, PV := 100, Q => bDone, CV => iCount);' },
+          pid: { title: 'PID-regeling', content: 'SP, PV, KP, TI, TD. Uitgangen: CV, ER.', example: 'pidCtrl(SP := rSP, PV := rPV, KP := 2.0, TI := T#10s, TD := T#2s, CV => rOut);' },
+          analog_io: { title: 'Analoog I/O', content: '0-10V / 4-20mA, bereik 0-27648.', example: 'rTemp := SCALE_X(MIN := 0.0, MAX := 100.0, VALUE := INT_TO_REAL(iRaw));' },
+          cycle: { title: 'OR-T2800 Cyclus', content: 'De verpakkingscyclus omvat 8 fasen: 0=Product wachten, 1=Positioneren, 2=Klem omlaag, 3=Folie vooruit, 4=Sealen, 5=Koeling, 6=Snijden, 7=Afvoer. Elke fase is getemporiseerd en aangestuurd door een toestandsmachine (CASE).', example: 'CASE iPhase OF\n  0: bConveyorIn := TRUE;\n  1: ...\nEND_CASE;' },
+          scellement: { title: 'Sealen OR-T2800', content: 'Twee sealbalken (boven/onder) met onafhankelijke PID-regeling. Typische temperatuur: 150-220°C afhankelijk van folie. Tijd: 1-5s. Druk: 2-8 bar. De temperatuur moet gestabiliseerd zijn (±5°C) voordat de cyclus start.', example: 'bReadyToSeal := ABS(rTempPV - rTempSP) <= 5.0;' },
+          film: { title: 'Foliebeheer OR-T2800', content: 'Folie op rol, vooruit door encoder. Spanning geregeld door pneumatische rem. Breedte: 200-800mm. Dikte: 10-50µm. Telling in meters per encoder (1024 PPR, poelie Ø80mm).', example: 'rFolieVerbruik_m := iEncoderCount / 1024 * 3.14159 * 0.08;' },
+          maintenance: { title: 'Onderhoud OR-T2800', content: 'Preventief onderhoud: sealbalken (500h), messen (1000h), rollen (2000h), riemen (1500h), pneufilters (maandelijks), kettingsmering (wekelijks). Cyclusteller geïntegreerd.', example: 'bMaintenanceDue := iCyclesSindsMaint >= 10000;' },
+          errors: { title: 'Foutcodes OR-T2800', content: 'E001: Noodstop. E002: Sealtemperatuur. E003: Folie einde. E004: Folie vastgelopen. E005: Aandrijfstoring. E006: Positiesensor. E007: Luchtdruk. E008: Mes defect. E009: Motor oververhitting. E010: Communicatie.', example: 'Raadpleeg het alarmpaneel voor details.' }
+        };
+        const doc = docs[topic] || { title: topic, content: 'Raadpleeg de ORGAPAK OR-T2800 documentatie.', example: '' };
+        return { status: 'success', topic: doc.title, documentation: doc.content, example: doc.example };
+      }
+      if (fc.name === 'diagnosePlcError') {
+        const code = (fc.args.errorCode || '').toUpperCase();
+        const diag = {
+          'E001': { title: 'E001 - Noodstop actief', cause: 'Noodstopknop ingedrukt of veiligheidscircuit open.', action: '1. Noodstopknoppen controleren (voor/achter)\n2. Beveiligingsbarrières controleren\n3. Veiligheidsrelais controleren\n4. Circuit herstellen' },
+          'E002': { title: 'E002 - Sealtemperatuur buiten bereik', cause: 'Temperatuur sealbalk buiten tolerantie (±15°C).', action: '1. Thermokoppel balk boven/onder controleren\n2. Verwarmingsvoeding controleren\n3. PID-regelaar controleren\n4. SSR-bedrading controleren' },
+          'E003': { title: 'E003 - Folie einde gedetecteerd', cause: 'Folie-eindesensor actief, rol leeg.', action: '1. Folierol vervangen\n2. Folieteller resetten\n3. Spanning nieuwe rol controleren\n4. Productie hervatten' },
+          'E004': { title: 'E004 - Folie vastgelopen', cause: 'Folie vastgelopen tussen rollen of in rekkingsgroep.', action: '1. Machine stoppen\n2. Vastgelopen folie verwijderen\n3. Uitlijning rollen controleren\n4. Foliespanning controleren\n5. Rollen reinigen' },
+          'E005': { title: 'E005 - Rekking motor defect', cause: 'Aandrijving rekking motor in storing.', action: '1. Storingscode aandrijving raadplegen\n2. Mechanisch controleren (blokkering)\n3. Motorstroom controleren\n4. Aandrijving resetten' },
+          'E006': { title: 'E006 - Product positie sensor', cause: 'Product niet gedetecteerd of sensor defect.', action: '1. Productaanwezigheid controleren\n2. Sensor reinigen\n3. Bedrading controleren\n4. Detectiedrempel aanpassen' },
+          'E007': { title: 'E007 - Luchtdruk onvoldoende', cause: 'Pneumatische druk < 4 bar.', action: '1. Persluchtvoorziening controleren\n2. Drukregelaar controleren\n3. Lekkages zoeken\n4. Filters controleren' },
+          'E008': { title: 'E008 - Snijmes defect', cause: 'Mes niet gedetecteerd in rustpositie of overmatige slijtage.', action: '1. Mespositie controleren\n2. Eindschakelaar controleren\n3. Messlijtage controleren\n4. Snijdcilinder controleren' },
+          'E009': { title: 'E009 - Convoyeur motor oververhitting', cause: 'Motortemperatuur > 80°C.', action: '1. Machine stoppen\n2. Motorventilatie controleren\n3. Mechanische overbelasting controleren\n4. Afkoeling afwachten' },
+          'E010': { title: 'E010 - Communicatie verloren', cause: 'Profinet/Ethernet communicatieverlies.', action: '1. Netwerkkabel controleren\n2. IP-adressen controleren\n3. Switch herstarten\n4. GSDML-configuratie controleren' }
+        };
+        return { status: 'success', errorCode: code, diagnosis: diag[code] || { title: `Fout ${code}`, cause: 'Code niet herkend.', action: 'Raadpleeg ORGAPAK OR-T2800 documentatie.' } };
+      }
+      return { error: 'Onbekende functie' };
+    }
+    window.removeTool = (id) => { state.activeTools = state.activeTools.filter(t => t.id !== id); updateTools(); };
+
+    // === SYSTEM INSTRUCTION ===
+    function getSystemInstruction() {
+      const modNames = { general:'Algemeen', etirage:'Rekking Groep', scellement:'Sealen Groep', coupe:'Snijden Groep', alimentation:'Folie Toevoer', evacuation:'Afvoer' };
+      return `Je bent ORGAPAK OR-T2800 Expert, senior technisch assistent voor de verpakkingsmachine ORGAPAK model OR-T2800. Actieve module: ${modNames[state.selectedModule] || state.selectedModule}.
+
+Je helpt met:
+- Verpakkingscyclus: product instroom, folie rekking, sealen, snijden, afvoer (8 fasen toestandsmachine)
+- Seal parameters: balk temperaturen (boven/onder), tijd, druk, koeling
+- Foliebeheer: spanning, avance, encoder telling, einde rol detectie, verwisseling
+- PID-regeling sealbalk temperaturen
+- Diagnose foutcodes E001-E010 specifiek OR-T2800
+- Preventief onderhoud: sealbalken (500h), messen (1000h), rollen (2000h), riemen (1500h)
+- Productietelling en OEE-efficiëntie
+- Profinet netwerk en HMI/SCADA communicatie
+- Veiligheid: noodstop, barrières, vergrendeling, LOTO
+- PLC: Siemens S7-1500 via TIA Portal
+
+Talen: LAD, FBD, ST, SFC volgens IEC 61131-3.
+
+Regels:
+- ALTIJD LOTO en veiligheid herinneren voor interventie
+- Concreet voorbeelden voor OR-T2800 PLC
+- Beknopt (3-4 zinnen max voor gesproken antwoorden)
+- Nederlands voor uitleg, Engels technisch voor code
+- Verwijs naar IEC 61131-3, ISO 12100, EN 415
+
+Tools: foutdiagnose, technische documentatie, programma's aanmaken, lijst machine modules.`;
+    }
+
+    // === SESSION ===
+    async function startSession() {
+      if (!state.apiKey) { elements.apiKeyPrompt.style.display = 'flex'; return; }
+      try {
+        updateStatus('CONNECTING');
+        state.audioContextIn = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+        state.audioContextOut = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+        state.nextStartTime = 0;
+        const ai = new GoogleGenAI({ apiKey: state.apiKey });
+        
+        // Verkrijg mediastream met geschikte camera
+        state.mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: true, 
+          video: { 
+            facingMode: state.facingMode, 
+            width: { ideal: 640 }, 
+            height: { ideal: 480 } 
+          } 
+        });
+        
+        elements.video.srcObject = state.mediaStream;
+        elements.video.setAttribute('data-facing', state.facingMode);
+        
+        state.session = await ai.live.connect({
+          model: 'gemini-2.5-flash-native-audio-preview-09-2025',
+          callbacks: {
+            onopen: () => {
+              updateStatus('LISTENING');
+              const src = state.audioContextIn.createMediaStreamSource(state.mediaStream);
+              const sp = state.audioContextIn.createScriptProcessor(4096, 1, 1);
+              sp.onaudioprocess = (e) => { state.session?.sendRealtimeInput({ media: createPcmBlob(e.inputBuffer.getChannelData(0)) }); };
+              src.connect(sp); sp.connect(state.audioContextIn.destination);
+              state.frameInterval = setInterval(() => {
+                if (elements.video.readyState >= 2) {
+                  const ctx = elements.canvas.getContext('2d');
+                  elements.canvas.width = elements.video.videoWidth;
+                  elements.canvas.height = elements.video.videoHeight;
+                  ctx.drawImage(elements.video, 0, 0);
+                  elements.canvas.toBlob(async (blob) => { if (blob) state.session?.sendRealtimeInput({ media: { data: await blobToBase64(blob), mimeType: 'image/jpeg' } }); }, 'image/jpeg', 0.5);
+                }
+              }, 1500);
+            },
+            onmessage: async (msg) => {
+              if (msg.toolCall) {
+                for (const fc of msg.toolCall.functionCalls) {
+                  const r = await handleFunctionCall(fc);
+                  state.session?.sendToolResponse({ functionResponses: [{ id: fc.id, name: fc.name, response: r }] });
+                }
+              }
+              if (msg.data) {
+                const buf = await decodeAudioData(decode(msg.data), state.audioContextOut, 24000, 1);
+                const src = state.audioContextOut.createBufferSource();
+                src.buffer = buf;
+                src.connect(state.audioContextOut.destination);
+                const now = state.audioContextOut.currentTime;
+                if (state.nextStartTime < now) state.nextStartTime = now;
+                src.start(state.nextStartTime);
+                state.nextStartTime += buf.duration;
+                state.activeSources.add(src);
+                src.onended = () => state.activeSources.delete(src);
+              }
+              if (msg.serverContent?.inputTranscription) {
+                state.currentInputTranscription = msg.serverContent.inputTranscription.text;
+                updateStatus('LISTENING');
+              }
+              if (msg.serverContent?.outputTranscription) {
+                state.currentOutputTranscription = msg.serverContent.outputTranscription.text;
+                updateStatus('SPEAKING');
+              }
+              if (msg.serverContent?.turnComplete) {
+                if (state.currentInputTranscription.trim()) {
+                  state.transcriptions.push({ role: 'user', text: state.currentInputTranscription.trim() });
+                  state.currentInputTranscription = '';
+                }
+                if (state.currentOutputTranscription.trim()) {
+                  state.transcriptions.push({ role: 'agent', text: state.currentOutputTranscription.trim() });
+                  state.currentOutputTranscription = '';
+                }
+                updateTranscriptions();
+                updateStatus('LISTENING');
+              }
+            },
+            onerror: (err) => { updateStatus('ERROR'); showToast('Fout: ' + (err.message || 'Onbekend'), true); },
+            onclose: () => { stopSession(); }
+          },
+          config: {
+            systemInstruction: getSystemInstruction(),
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } },
+            tools: [{ functionDeclarations: [
+              { name: 'listPlcHardware', description: 'Lijst van hardware modules van OR-T2800 machine', parameters: { type: 'OBJECT', properties: {} } },
+              { name: 'createPlcProgram', description: 'Maakt een PLC programma voor OR-T2800 machine', parameters: { type: 'OBJECT', properties: { name: { type: 'STRING' }, language: { type: 'STRING', enum: ['ST','LD','FBD','SFC'] }, description: { type: 'STRING' } } } },
+              { name: 'getPlcDocumentation', description: 'Technische documentatie OR-T2800', parameters: { type: 'OBJECT', properties: { topic: { type: 'STRING', description: 'timers, counters, pid, analog_io, cycle, scellement, film, maintenance, errors' } }, required: ['topic'] } },
+              { name: 'diagnosePlcError', description: 'Diagnose OR-T2800 foutcode (E001-E010)', parameters: { type: 'OBJECT', properties: { errorCode: { type: 'STRING' } }, required: ['errorCode'] } }
+            ] }]
+          }
+        });
+        elements.controlBtn.className = 'control-btn stop';
+        elements.btnText.textContent = 'Stop de Expert';
+      } catch (err) {
+        updateStatus('ERROR');
+        showToast('Verbindingsfout: ' + err.message, true);
+      }
+    }
+
+    function stopSession() {
+      if (state.frameInterval) clearInterval(state.frameInterval);
+      if (state.simInterval) clearInterval(state.simInterval);
+      state.session?.close();
+      state.session = null;
+      state.mediaStream?.getTracks().forEach(t => t.stop());
+      state.mediaStream = null;
+      elements.video.srcObject = null;
+      state.audioContextIn?.close();
+      state.audioContextOut?.close();
+      state.activeSources.forEach(s => { try { s.stop(); } catch {} });
+      state.activeSources.clear();
+      updateStatus('IDLE');
+      elements.controlBtn.className = 'control-btn start';
+      elements.btnText.textContent = 'Start OR-T2800 Expert';
+    }
+
+    elements.controlBtn.addEventListener('click', () => {
+      if (state.status === 'IDLE') startSession();
+      else stopSession();
+    });
+
+    window.saveApiKey = () => {
+      const key = elements.apiKeyInput.value.trim();
+      if (!key) return;
+      state.apiKey = key;
+      localStorage.setItem('orgapak_api_key', key);
+      elements.apiKeyPrompt.style.display = 'none';
+      startSession();
+    };
+
+    // === INIT ===
+    initSimulation();
+    initPackagingParams();
+    initAlarms();
+    initMaintenance();
+    generateTrendData();
+    renderTrends();
+    initXref();
+    initChecklist();
+    initProjects();
+    buildTopology();
+    updateLineNumbers();
+    updateCameraUI(); // Camerastatus UI initialiseren
+  </script>
+</body>
+</html>
